@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
 <head>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="موعدي"><meta name="theme-color" content="#0A3C96">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="موعدي"><meta name="theme-color" content="#0A3C96">
 <meta charset="utf-8"><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>موعدي · Maw3idi</title>
@@ -634,6 +634,7 @@ Object.assign(T.ar,{"apkFoot": "📲 تحميل تطبيق أندرويد (APK)"
 Object.assign(T.en,{"apkFoot": "📲 Download Android app (APK)", "dlWebT": "Quick install", "dlWebP": "Installs from the browser in one tap and updates itself.", "dlWebGo": "Install now", "dlApkP": "An app file you download and install manually. Allow installing from this source if your phone asks."});
 Object.assign(T.ar,{"planTrips": "خطط الرحلات (بحرية / برية)", "plan_sea": "الرحلات البحرية", "plan_land": "الرحلات البرية", "newTrial": "مدة التجربة المجانية (أيام) — 365 = سنة"});Object.assign(T.en,{"planTrips": "Trip plans (sea / land)", "plan_sea": "Sea trips", "plan_land": "Land trips", "newTrial": "Free trial (days) — 365 = 1 year"});
 Object.assign(T.ar,{"autoT": "الأتمتة بالذكاء الاصطناعي", "autoOn": "مفعّلة", "autoOff": "متوقفة", "autoMaster": "التشغيل الآلي (إيقاف طارئ لكل شيء)", "autoLst": "قبول الإعلانات والرحلات آلياً", "autoRec": "تأكيد الوصولات آلياً", "autoCmp": "مراجعة الشكاوى آلياً", "autoMax": "أقصى مبلغ للتأكيد الآلي بالدينار (0 = بلا حد)", "autoHint": "ما لا يتأكد منه الذكاء الاصطناعي يبقى في قائمة المراجعة. كل قرار آلي يُسجَّل ويمكنك التراجع عنه من «مركز العمل». أوقف «التشغيل الآلي» لإيقاف كل شيء فوراً.", "autoSweepB": "فحص المعلّق الآن", "autoRepB": "تقرير اليوم", "autoSweepRes": "نتيجة الفحص", "autoLstOff": "قبول الإعلانات آلياً متوقف. فعّله من الإعدادات ← الأتمتة.", "aiUnavail": "الذكاء الاصطناعي غير متاح الآن", "al_approved": "قُبل آلياً", "al_rejected": "رُفض آلياً", "al_confirmed": "أُكّد آلياً", "al_banned": "حُظر آلياً", "al_review": "يحتاج مراجعتك", "alUndo": "تراجع", "alNone": "لا قرارات آلية بعد"});Object.assign(T.en,{"autoT": "AI automation", "autoOn": "On", "autoOff": "Off", "autoMaster": "Automation (emergency switch)", "autoLst": "Auto-approve listings and trips", "autoRec": "Auto-confirm receipts", "autoCmp": "Auto-review complaints", "autoMax": "Max amount for auto-confirm in DZD (0 = no limit)", "autoHint": "Anything the AI is unsure about stays in the review queue. Every automatic decision is logged and can be undone from the Work centre. Turn off Automation to stop everything at once.", "autoSweepB": "Scan pending now", "autoRepB": "Today's report", "autoSweepRes": "Scan result", "autoLstOff": "Auto-approval is off. Turn it on in Settings → Automation.", "aiUnavail": "AI is unavailable right now", "al_approved": "Auto-approved", "al_rejected": "Auto-rejected", "al_confirmed": "Auto-confirmed", "al_banned": "Auto-banned", "al_review": "Needs your review", "alUndo": "Undo", "alNone": "No automatic decisions yet"});
+Object.assign(T.ar,{"m_share": "مشاركة التطبيق", "shT": "شارك موعدي", "shHint": "أرسل التطبيق لأصدقائك أو اعرض الرمز ليمسحوه بالكاميرا.", "shTxt": "موعدي: احجز دار العطلة أو رحلة بحرية أو برية بسهولة، بـ 200 دج فقط رسوم الحجز.", "shNative": "مشاركة", "shCopied": "تم نسخ الرابط"});Object.assign(T.en,{"m_share": "Share the app", "shT": "Share Maw3idi", "shHint": "Send the app to friends or show the code so they can scan it.", "shTxt": "Maw3idi: book a holiday home, sea or land trip easily. Booking fee only 200 DZD.", "shNative": "Share", "shCopied": "Link copied"});
 
 let lang="ar", listings=[];
 try{const l=localStorage.getItem("marsa_lang");if(l)lang=l}catch(e){}
@@ -982,7 +983,7 @@ function openMenu(){
  const m=mEl(),o=oEl(),L=(k,e)=>`<button class="mi" type="button" data-m="${k}"><span>${e}</span>${t("m_"+k)}</button>`;
  const top=me?`<div class="mu"><b>${avImg(me.avatar,34)}${esc(me.name||"")}</b><small>${admin?t("adminTag"):me.ty==="owner"?t("tyOwner"):t("tyGuest")}</small></div>`:`<div class="mu"><b>${t("menuHi")}</b><small>${t("menuHiP")}</small></div>`;
  const acc=me?L("acct","👤")+(admin?L("dash","🛠"):L("inbox","💬")):L("login","🔑")+L("sign","✨");
- m.innerHTML=`<div class="mh"><span>${t("brand")}</span><button class="mx" type="button" data-m="x" aria-label="${t("close")}">✕</button></div>${top}<nav>${acc}<hr>${L("how","❓")}${L("about","ℹ️")}${L("rules","📜")}<hr>${L("ai","🤖")}${L("msg","✉️")}${L("cmp","⚠️")}${L("call","📞")}<hr>${L("dl","📲")}${L("lang","🌐")}${me?L("out","🚪"):""}${ROLE==="admin"?L("soc","🔗"):""}</nav>${socH()}`;
+ m.innerHTML=`<div class="mh"><span>${t("brand")}</span><button class="mx" type="button" data-m="x" aria-label="${t("close")}">✕</button></div>${top}<nav>${acc}<hr>${L("how","❓")}${L("about","ℹ️")}${L("rules","📜")}<hr>${L("share","📤")}${L("ai","🤖")}${L("msg","✉️")}${L("cmp","⚠️")}${L("call","📞")}<hr>${L("dl","📲")}${L("lang","🌐")}${me?L("out","🚪"):""}${ROLE==="admin"?L("soc","🔗"):""}</nav>${socH()}`;
  m.hidden=false;o.hidden=false;requestAnimationFrame(()=>{m.classList.add("on");o.classList.add("on")});$("menuBtn").setAttribute("aria-expanded","true");
  m.onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;const k=b.dataset.m;closeMenu();if(k==="x")return;setTimeout(()=>menuGo(k),120)}}
 function menuGo(k){
@@ -997,12 +998,24 @@ function menuGo(k){
  if(k==="rules")return rulesDlg();
  if(k==="msg")return supDlg("message");
  if(k==="cmp")return supDlg("complaint");
+ if(k==="share")return shareDlg();
  if(k==="ai")return aiChatDlg();
  if(k==="dl"){const b=$("dlBtn");if(b)b.click();return}
  if(k==="lang"){$("langBtn").click();return}
  if(k==="soc")return socDlg();
  if(k==="out"){(async()=>{await sb.rpc("lock_any");await sb.auth.signOut();toast(t("bye"))})();return}}
-function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v28</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
+function shareDlg(){
+ const url=location.origin+"/",txt=t("shTxt"),enc=encodeURIComponent,nat=!!navigator.share;
+ const a=(h,l)=>`<a class="btn" target="_blank" rel="noopener" href="${h}">${l}</a>`;
+ $("admBody").innerHTML=`<h2>📤 ${t("shT")}</h2><div class="meta">${t("shHint")}</div><div id="shQr" style="display:flex;justify-content:center;margin:14px 0"></div><div class="row"><span dir="ltr" style="word-break:break-all">${esc(url)}</span></div>
+ <div class="acts" style="flex-wrap:wrap">${nat?`<button class="btn sun" id="shNat" type="button">📤 ${t("shNative")}</button>`:""}${a("https://wa.me/?text="+enc(txt+" "+url),"WhatsApp")}${a("https://www.facebook.com/sharer/sharer.php?u="+enc(url),"Facebook")}${a("https://t.me/share/url?url="+enc(url)+"&text="+enc(txt),"Telegram")}${a("sms:?&body="+enc(txt+" "+url),"SMS")}<button class="btn" id="shCp" type="button">🔗 ${t("copy")}</button><button class="btn" id="shX" type="button">${t("close")}</button></div>`;
+ $("shX").onclick=()=>dAdm.close();
+ if($("shNat"))$("shNat").onclick=()=>navigator.share({title:t("brand"),text:txt,url}).catch(()=>{});
+ $("shCp").onclick=async()=>{try{await navigator.clipboard.writeText(url);toast(t("shCopied"))}catch(e){prompt(t("copy"),url)}};
+ const draw=()=>{try{new QRCode($("shQr"),{text:url,width:200,height:200,colorDark:"#0b2e38",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});const q=$("shQr");q.style.cssText+="background:#fff;padding:12px;border-radius:16px"}catch(e){}};
+ if(window.QRCode)draw();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=draw;document.head.appendChild(sc)}
+ (dAdm.open||dAdm.showModal())}
+function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v29</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
 function supDlg(kind){
  const cmp=kind==="complaint";
  $("admBody").innerHTML=`<h2>${cmp?"⚠️ "+t("m_cmp"):"✉️ "+t("m_msg")}</h2>${cmp?`<div class="note">${t("supCmpHint")}</div>`:""}<label>${t("supName")}<input id="sName" maxlength="80" value="${esc(me?me.name||"":"")}"></label><label>${t("supContact")}<input id="sCon" maxlength="120" dir="ltr" value="${esc(me?me.phone||"":"")}"></label><label>${t("supBody")}<textarea id="sBody" rows="5" maxlength="1000"></textarea></label><div class="note" id="sErr" hidden></div><div class="acts"><button class="btn sun" id="sGo" type="button">${t("supSend")}</button><button class="btn ghost" id="sNo" type="button">${t("cancel")}</button></div>`;
@@ -1361,7 +1374,7 @@ function applyCover(){const h=$("hero");if(!h)return;const ok=/^https:\/\//i.tes
 function fillIcons(){document.querySelectorAll("[data-ic]").forEach(e=>{if(!e.innerHTML)e.innerHTML=ic(e.dataset.ic,22)});if($("coverBtn")&&!$("coverBtn").innerHTML)$("coverBtn").innerHTML=ic("camera",16)+" "+t("coverBtnT")}
 async function shrink(file,max){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.85))}finally{URL.revokeObjectURL(url)}}
 let LOGO="";
-function applyLogo(){const im=$("logoImg"),b=$("logoBox");if(!im)return;const ok=/^https:\/\//i.test(LOGO);im.hidden=!ok;b.classList.toggle("has-img",ok);if(ok)im.src=LOGO;else im.removeAttribute("src")}
+function applyLogo(){const im=$("logoImg"),b=$("logoBox");if(!im)return;const ok=/^https:\/\//i.test(LOGO);im.hidden=false;b.classList.add("has-img");im.src=ok?LOGO:"icon-192.png"}
 async function shrinkPng(file,max){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/png"))}finally{URL.revokeObjectURL(url)}}
 function coverDlg(){
  const sec=(k,title,cur)=>`<h3 style="margin:14px 0 4px">${title}</h3><label>${t("coverPick")}<input id="f_${k}" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="acts"><button class="btn sun" id="s_${k}" type="button">${t("saveImg")}</button>${cur?`<button class="btn ghost" id="r_${k}" type="button">${t("coverReset")}</button>`:""}</div>`;
