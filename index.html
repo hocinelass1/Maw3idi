@@ -646,6 +646,7 @@ Object.assign(T.ar,{"prHomes": "أسعار المنازل", "prTrips": "أسعا
 Object.assign(T.ar,{"tutPhoneL": "رقم هاتفك (يظهر للتلميذ بعد تأكيد الحجز فقط)", "tutStartL": "تاريخ بدء الدروس", "tutFromL": "من الساعة", "tutToL": "إلى الساعة", "tutDaysL": "أيام الدراسة", "tutSchedBad": "حدّد أيام الدراسة وتاريخ البدء والساعات (النهاية بعد البداية)", "tutPhoneBad": "أدخل رقم هاتف صحيح (أرقام فقط)", "tutSchedT": "موعد الدراسة", "tutStartsOn": "تبدأ الدروس", "tutSchedMiss": "اختر يوماً وساعة ضمن موعد الدراسة وبعد تاريخ البدء", "wd6": "السبت", "wd0": "الأحد", "wd1": "الإثنين", "wd2": "الثلاثاء", "wd3": "الأربعاء", "wd4": "الخميس", "wd5": "الجمعة", "wn4": "🗓 موعد الدراسة وهاتف الأستاذ وتاريخ البدء في إعلان الدروس"});Object.assign(T.en,{"tutPhoneL": "Your phone (shown to the student only after the booking is confirmed)", "tutStartL": "Start date", "tutFromL": "From", "tutToL": "To", "tutDaysL": "Teaching days", "tutSchedBad": "Choose teaching days, a start date and hours (end after start)", "tutPhoneBad": "Enter a valid phone number", "tutSchedT": "Schedule", "tutStartsOn": "Starts", "tutSchedMiss": "Pick a day and time inside the schedule, on or after the start date", "wd6": "Saturday", "wd0": "Sunday", "wd1": "Monday", "wd2": "Tuesday", "wd3": "Wednesday", "wd4": "Thursday", "wd5": "Friday", "wn4": "🗓 Teaching schedule, tutor phone and start date on lesson ads"});
 Object.assign(T.ar,{"staffOnlyApp":"هذا التطبيق للطاقم فقط. استخدم التطبيق العادي لحسابك."});Object.assign(T.en,{"staffOnlyApp":"This app is for staff only. Use the regular app for your account."});
 Object.assign(T.ar,{"wn5":"🛡 تطبيق الإدارة منفصل تماماً في /admin"});Object.assign(T.en,{"wn5":"🛡 Admin app is now fully separate at /admin"});
+Object.assign(T.ar,{"subStNoneK": "حسابك بلا اشتراك فعّال بعد. انشر إعلانك لتبدأ الفترة التجريبية ويظهر للزبائن"});Object.assign(T.en,{"subStNoneK": "No active subscription yet. Publish your ad to start the free trial and show it to customers"});
 
 let lang="ar", listings=[];
 try{const l=localStorage.getItem("marsa_lang");if(l)lang=l}catch(e){}
@@ -801,7 +802,7 @@ async function mapDlg(){const pts=LASTRES.filter(l=>l.lat!=null&&l.lng!=null);
 async function loadSubs(){SUBS=[];PH_MISS=[];if(me&&!admin&&me.ty==="owner"){try{const {data}=await sb.from("owner_subs").select("*").eq("owner_id",me.id).order("created_at",{ascending:false}).limit(10);SUBS=data||[];const p=await sb.from("profiles").select("sub_until").eq("id",me.id).single();if(p.data)me.su=p.data.sub_until;const lc=await sb.from("listing_contacts").select("listing_id");const have=new Set((lc.data||[]).map(x=>x.listing_id));PH_MISS=listings.filter(l=>l.owner_id===me.id&&!have.has(l.id))}catch(e){}}subBar();autoPush()}
 function subState(){const left=subLeft(me&&me.su),pend=SUBS.find(x=>x.status==="pending"),trial=!SUBS.some(x=>x.plan!=="trial"&&x.status==="active");
  const d=me&&me.su?new Date(me.su).toLocaleDateString(lang==="ar"?"ar-DZ":"en"):"";
- if(!me||!me.su)return {k:"none",txt:t("subStNone"),pend};
+ if(!me||!me.su)return {k:"none",txt:t(me&&["tutor","sea","land"].includes(me.ok)?"subStNoneK":"subStNone"),pend};
  if(left<=0)return {k:"end",txt:t("subStEnd"),pend};
  if(left<=2)return {k:"soon",txt:t("subStSoon").replace("{d}",d),pend};
  return {k:"ok",txt:t(trial?"subStTrial":"subStActive").replace("{d}",d),pend}}
@@ -858,7 +859,7 @@ async function enablePush(quiet){try{
 function updBar(){if($("updBar"))return;const d=document.createElement("div");d.id="updBar";d.setAttribute("role","status");d.innerHTML=`<span>${t("updAvail")}</span><button type="button" id="updGo">${t("updNow")}</button><button type="button" id="updLater" aria-label="${t("close")}">✕</button>`;document.body.appendChild(d);$("updGo").onclick=()=>location.reload();$("updLater").onclick=()=>d.remove()}
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register("sw.js").then(reg=>{const chk=()=>{try{reg.update()}catch(_){}};setInterval(chk,20*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;const busy=document.querySelector("dialog[open]")||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));if(busy){try{updBar()}catch(_){}}else location.reload()}})}
 
-const APP_V="v40",WHATS=["wn5","wn4","wn1","wn2","wn3"];
+const APP_V="v41",WHATS=["wn5","wn4","wn1","wn2","wn3"];
 function whatsNew(){let seen=null;try{seen=localStorage.getItem("seenV")}catch(_){}try{localStorage.setItem("seenV",APP_V)}catch(_){}
  if(!seen||seen===APP_V)return;
  $("admBody").innerHTML=`<h2>✨ ${t("wnT")}</h2><ul>${WHATS.map(k=>`<li>${t(k)}</li>`).join("")}</ul><div class="acts"><button class="btn" id="wnOk">${t("close")}</button></div>`;
@@ -1000,7 +1001,7 @@ const mEl=()=>$("menu"),oEl=()=>$("menuOv");
 function closeMenu(){const m=mEl(),o=oEl();if(!m||m.hidden)return;m.classList.remove("on");o.classList.remove("on");$("menuBtn").setAttribute("aria-expanded","false");setTimeout(()=>{m.hidden=true;o.hidden=true},220)}
 function openMenu(){
  const m=mEl(),o=oEl(),L=(k,e)=>`<button class="mi" type="button" data-m="${k}"><span>${e}</span>${t("m_"+k)}</button>`;
- const top=me?`<div class="mu"><b>${avImg(me.avatar,34)}${esc(me.name||"")}</b><small>${admin?t("adminTag"):me.ty==="owner"?t("tyOwner"):t("tyGuest")}</small></div>`:`<div class="mu"><b>${t("menuHi")}</b><small>${t("menuHiP")}</small></div>`;
+ const top=me?`<div class="mu"><b>${avImg(me.avatar,34)}${esc(me.name||"")}</b><small>${admin?t("adminTag"):me.ty==="owner"?t({tutor:"tyTutor",sea:"tySea",land:"tyLand"}[me.ok]||"tyOwner"):t("tyGuest")}</small></div>`:`<div class="mu"><b>${t("menuHi")}</b><small>${t("menuHiP")}</small></div>`;
  const acc=me?L("acct","👤")+(admin?L("dash","🛠"):L("inbox","💬")):L("login","🔑")+L("sign","✨");
  m.innerHTML=`<div class="mh"><span>${t("brand")}</span><button class="mx" type="button" data-m="x" aria-label="${t("close")}">✕</button></div>${top}<nav>${acc}<hr>${L("how","❓")}${L("about","ℹ️")}${L("rules","📜")}<hr>${L("share","📤")}${L("ai","🤖")}${L("msg","✉️")}${L("cmp","⚠️")}${L("call","📞")}<hr>${L("dl","📲")}${L("lang","🌐")}${me?L("out","🚪"):""}${ROLE==="admin"?L("soc","🔗"):""}</nav>${socH()}`;
  m.hidden=false;o.hidden=false;requestAnimationFrame(()=>{m.classList.add("on");o.classList.add("on")});$("menuBtn").setAttribute("aria-expanded","true");
@@ -1122,7 +1123,7 @@ function shareDlg(){
  const draw=()=>{try{new QRCode($("shQr"),{text:url,width:200,height:200,colorDark:"#0b2e38",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});const q=$("shQr");q.style.cssText+="background:#fff;padding:12px;border-radius:16px"}catch(e){}};
  if(window.QRCode)draw();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=draw;document.head.appendChild(sc)}
  (dAdm.open||dAdm.showModal())}
-function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v40</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
+function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v41</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
 function supDlg(kind){
  const cmp=kind==="complaint";
  $("admBody").innerHTML=`<h2>${cmp?"⚠️ "+t("m_cmp"):"✉️ "+t("m_msg")}</h2>${cmp?`<div class="note">${t("supCmpHint")}</div>`:""}<label>${t("supName")}<input id="sName" maxlength="80" value="${esc(me?me.name||"":"")}"></label><label>${t("supContact")}<input id="sCon" maxlength="120" dir="ltr" value="${esc(me?me.phone||"":"")}"></label><label>${t("supBody")}<textarea id="sBody" rows="5" maxlength="1000"></textarea></label><div class="note" id="sErr" hidden></div><div class="acts"><button class="btn sun" id="sGo" type="button">${t("supSend")}</button><button class="btn ghost" id="sNo" type="button">${t("cancel")}</button></div>`;
@@ -1514,7 +1515,7 @@ function complaintDlg(id,back){
  (dAdm.open||dAdm.showModal())}
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#coverBtn,#logoBtn,#rulesLink");if(!c)return;if(c.id==="coverBtn"||c.id==="logoBtn")coverDlg();else rulesDlg(false)});
 function scopeViews(){if(me&&me.ty==="owner"&&!admin){const k=me.ok||"home";return k==="tutor"?["tutors"]:k==="home"?["homes"]:["trips"]}return null}
-const COMMON_V=["how","contact"];
+const COMMON_V=["contact"];
 function applyScope(){const sc=scopeViews();document.querySelectorAll("#nav a").forEach(a=>{const v=a.dataset.v;a.style.display=sc&&!sc.includes(v)&&!COMMON_V.includes(v)?"none":""});
  if(sc){const cur=document.body.dataset.view;if(cur&&!sc.includes(cur)&&!COMMON_V.includes(cur)&&!/^l\d+$/.test(location.hash.slice(1)))location.hash="#"+sc[0]}}
 function sync(){applyScope();const ownOK=!me||(me.ty==="owner"&&!admin&&(me.ok||"home")==="home");document.body.classList.toggle("owner",!!me&&me.ty==="owner"&&!admin);$("addBtn").hidden=!ownOK;$("ownerCta").hidden=!ownOK;$("bell").hidden=!me;$("admLink").hidden=!!me;$("hdrAcct").textContent=me?((me.ty==="owner"&&!admin?"🏠 ":"👤 ")+me.name.slice(0,10)):t("guestLogin");$("admBtn").textContent=me?t("account"):t("guestLogin");$("comBtn").hidden=!admin;if($("coverBtn")){$("coverBtn").hidden=ROLE!=="admin";if($("logoBtn")){$("logoBtn").hidden=ROLE!=="admin";$("logoBtn").innerHTML=ic("camera",14);$("logoBtn").setAttribute("aria-label",t("logoT"))}$("coverBtn").innerHTML=ic("camera",16)+" "+t("coverBtnT")}fillIcons();$("comBtn").textContent=t("setComm");$("payCfg").hidden=!admin;$("payCfg").textContent=t("payCfg");$("dashBtn").hidden=!admin;$("dashBtn").textContent=t("dash")}
