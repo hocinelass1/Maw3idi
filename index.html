@@ -860,7 +860,7 @@ async function enablePush(quiet){try{
 function updBar(){if($("updBar"))return;const d=document.createElement("div");d.id="updBar";d.setAttribute("role","status");d.innerHTML=`<span>${t("updAvail")}</span><button type="button" id="updGo">${t("updNow")}</button><button type="button" id="updLater" aria-label="${t("close")}">✕</button>`;document.body.appendChild(d);$("updGo").onclick=()=>location.reload();$("updLater").onclick=()=>d.remove()}
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register("sw.js").then(reg=>{const chk=()=>{try{reg.update()}catch(_){}};setInterval(chk,20*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;const busy=document.querySelector("dialog[open]")||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));if(busy){try{updBar()}catch(_){}}else location.reload()}})}
 
-const APP_V="v42",WHATS=["wn5","wn4","wn1","wn2","wn3"];
+const APP_V="v43",WHATS=["wn5","wn4","wn1","wn2","wn3"];
 function whatsNew(){let seen=null;try{seen=localStorage.getItem("seenV")}catch(_){}try{localStorage.setItem("seenV",APP_V)}catch(_){}
  if(!seen||seen===APP_V)return;
  $("admBody").innerHTML=`<h2>✨ ${t("wnT")}</h2><ul>${WHATS.map(k=>`<li>${t(k)}</li>`).join("")}</ul><div class="acts"><button class="btn" id="wnOk">${t("close")}</button></div>`;
@@ -1061,7 +1061,7 @@ function tutDlg(id){const x=TUT.find(y=>y.id===id);if(!x)return;
   b.disabled=false;if(r.error)return er(tutErr(r.error.message));
   tutorsHub()}}
 function addTutorDlg(){
- admDlg("📚 "+t("tutAdd"),[{id:"su",label:t("tutSubjL")},{id:"lv",label:t("tutLevL")},{id:"md",label:t("tutModeL"),opts:[["both",t("tutBoth")],["inperson",t("tutIn")],["online",t("tutOn")]],val:"both"},{id:"ct",label:t("tutCityL")},{id:"pr",label:t("tutPriceL"),type:"number"},{id:"ph",label:t("tutPhoneL"),type:"tel"},{id:"sd",label:t("tutStartL"),type:"date"},{id:"tf",label:t("tutFromL"),type:"time"},{id:"tt",label:t("tutToL"),type:"time"},{id:"dg",label:t("tutDegL"),type:"file"}],async v=>{
+ admDlg("📚 "+t("tutAdd"),[{id:"su",label:t("tutSubjL")},{id:"lv",label:t("tutLevL")},{id:"md",label:t("tutModeL"),opts:[["both",t("tutBoth")],["inperson",t("tutIn")],["online",t("tutOn")]],val:"both"},{id:"ct",label:t("tutCityL")},{id:"pr",label:t("tutPriceL"),type:"number"},{id:"ph",label:t("tutPhoneL"),type:"tel"},{id:"sd",label:t("tutStartL"),type:"date"},{id:"dys",html:`<div class="meta"><b>${t("tutDaysL")}</b></div><div class="acts" style="flex-wrap:wrap">${[6,0,1,2,3,4,5].map(d=>`<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" name="tdays" value="${d}" style="width:auto">${t("wd"+d)}</label>`).join("")}</div>`},{id:"tf",label:t("tutFromL"),type:"time"},{id:"tt",label:t("tutToL"),type:"time"},{id:"dg",label:t("tutDegL"),type:"file"}],async v=>{
   const days=[...document.querySelectorAll("input[name=tdays]:checked")].map(c=>+c.value),ph=(v.ph||"").trim();
   if(!days.length||!v.sd||v.sd<todayIso()||!v.tf||!v.tt||v.tt<=v.tf)return t("tutSchedBad");if(!/^[0-9+ ]{8,16}$/.test(ph))return t("tutPhoneBad");
   const pr=Math.round(+v.pr);
@@ -1072,7 +1072,7 @@ function addTutorDlg(){
   const {data,error}=await sb.from("tutors").insert({owner_id:me.id,title:ttl,subject:v.su.trim(),levels:v.lv.trim()||null,mode:v.md,city:v.ct.trim()||null,price:pr,descr:null,img,degree_path:dp,days,t_from:v.tf,t_to:v.tt,start_date:v.sd}).select("id").single();
   if(error){await sb.storage.from("tripdocs").remove([dp]);return tutErr(error.message)}
   const pr2=await sb.rpc("tutor_set_phone",{p_id:data.id,p_phone:ph});if(pr2.error){await sb.from("tutors").delete().eq("id",data.id);return t("tutPhoneBad")}
-  toast(t("tutSent"));loadTutors()},`<div class="meta">${t("tutDegNote")}</div><div class="meta" style="margin-top:8px"><b>${t("tutDaysL")}</b></div><div class="acts" style="flex-wrap:wrap">${[6,0,1,2,3,4,5].map(d=>`<label style="display:inline-flex;gap:4px;align-items:center"><input type="checkbox" name="tdays" value="${d}">${t("wd"+d)}</label>`).join("")}</div>`)}
+  toast(t("tutSent"));loadTutors()},`<div class="meta">${t("tutDegNote")}</div>`)}
 async function tutorsHub(){
  if(!me)return authDlg();
  const B=$("admBody");B.innerHTML=`<h2>📚 ${t("tutMy")}</h2><div class="meta">…</div>`;(dAdm.open||dAdm.showModal());
@@ -1123,7 +1123,7 @@ function shareDlg(){
  const draw=()=>{try{new QRCode($("shQr"),{text:url,width:200,height:200,colorDark:"#0b2e38",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});const q=$("shQr");q.style.cssText+="background:#fff;padding:12px;border-radius:16px"}catch(e){}};
  if(window.QRCode)draw();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=draw;document.head.appendChild(sc)}
  (dAdm.open||dAdm.showModal())}
-function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v42</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
+function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v43</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
 function supDlg(kind){
  const cmp=kind==="complaint";
  $("admBody").innerHTML=`<h2>${cmp?"⚠️ "+t("m_cmp"):"✉️ "+t("m_msg")}</h2>${cmp?`<div class="note">${t("supCmpHint")}</div>`:""}<label>${t("supName")}<input id="sName" maxlength="80" value="${esc(me?me.name||"":"")}"></label><label>${t("supContact")}<input id="sCon" maxlength="120" dir="ltr" value="${esc(me?me.phone||"":"")}"></label><label>${t("supBody")}<textarea id="sBody" rows="5" maxlength="1000"></textarea></label><div class="note" id="sErr" hidden></div><div class="acts"><button class="btn sun" id="sGo" type="button">${t("supSend")}</button><button class="btn ghost" id="sNo" type="button">${t("cancel")}</button></div>`;
@@ -1516,15 +1516,15 @@ function complaintDlg(id,back){
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#coverBtn,#logoBtn,#rulesLink");if(!c)return;if(c.id==="coverBtn"||c.id==="logoBtn")coverDlg();else rulesDlg(false)});
 function scopeViews(){if(me&&me.ty==="owner"&&!admin){const k=me.ok||"home";return k==="tutor"?["tutors"]:k==="home"?["homes"]:["trips"]}return null}
 const COMMON_V=["contact"];
-function applyScope(){const sc=scopeViews();document.querySelectorAll("#nav a").forEach(a=>{const v=a.dataset.v;a.style.display=sc&&!sc.includes(v)&&!COMMON_V.includes(v)?"none":""});
+function applyScope(){try{renderTutors()}catch(e){}const sc=scopeViews();document.querySelectorAll("#nav a").forEach(a=>{const v=a.dataset.v;a.style.display=sc&&!sc.includes(v)&&!COMMON_V.includes(v)?"none":""});
  if(sc){const cur=document.body.dataset.view;if(cur&&!sc.includes(cur)&&!COMMON_V.includes(cur)&&!/^l\d+$/.test(location.hash.slice(1)))location.hash="#"+sc[0]}}
 function sync(){applyScope();const ownOK=!me||(me.ty==="owner"&&!admin&&(me.ok||"home")==="home");document.body.classList.toggle("owner",!!me&&me.ty==="owner"&&!admin);$("addBtn").hidden=!ownOK;$("ownerCta").hidden=!ownOK;$("bell").hidden=!me;$("admLink").hidden=!!me;$("hdrAcct").textContent=me?((me.ty==="owner"&&!admin?"🏠 ":"👤 ")+me.name.slice(0,10)):t("guestLogin");$("admBtn").textContent=me?t("account"):t("guestLogin");$("comBtn").hidden=!admin;if($("coverBtn")){$("coverBtn").hidden=ROLE!=="admin";if($("logoBtn")){$("logoBtn").hidden=ROLE!=="admin";$("logoBtn").innerHTML=ic("camera",14);$("logoBtn").setAttribute("aria-label",t("logoT"))}$("coverBtn").innerHTML=ic("camera",16)+" "+t("coverBtnT")}fillIcons();$("comBtn").textContent=t("setComm");$("payCfg").hidden=!admin;$("payCfg").textContent=t("payCfg");$("dashBtn").hidden=!admin;$("dashBtn").textContent=t("dash")}
 function eyeify(root){root.querySelectorAll('input[type=password]').forEach(i=>{if(i.dataset.eye)return;i.dataset.eye=1;const w=document.createElement("span");w.style.cssText="position:relative;display:block";i.parentNode.insertBefore(w,i);w.appendChild(i);i.style.paddingInlineEnd="44px";const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","show password");b.textContent="👁";b.style.cssText="position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.15rem;cursor:pointer;padding:6px;line-height:1;opacity:.6";b.onclick=e=>{e.preventDefault();const sh=i.type==="password";i.type=sh?"text":"password";b.style.opacity=sh?"1":".6";b.textContent=sh?"🙈":"👁"};w.appendChild(b)})}
 function admDlg(title,fields,ok,intro){
- $("admBody").innerHTML=`<h2>${title}</h2>${intro||""}`+fields.map(f=>`<label>${f.label}${f.opts?`<select id="x_${f.id}">${f.opts.map(o=>`<option value="${o[0]}"${o[0]===f.val?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`:`<input id="x_${f.id}" type="${f.type||"text"}"${f.type==="file"?"":` value="${esc(f.val??"")}"`}>`}</label>`).join("")+`<div class="note" id="admErr" hidden></div><div class="acts">${ok?`<button class="btn" id="admOk">OK</button>`:""}<button class="btn ghost" id="admNo">${t("cancel")}</button></div>`;
+ $("admBody").innerHTML=`<h2>${title}</h2>${intro||""}`+fields.map(f=>f.html?`<div>${f.html}</div>`:`<label>${f.label}${f.opts?`<select id="x_${f.id}">${f.opts.map(o=>`<option value="${o[0]}"${o[0]===f.val?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`:`<input id="x_${f.id}" type="${f.type||"text"}"${f.type==="file"?"":` value="${esc(f.val??"")}"`}>`}</label>`).join("")+`<div class="note" id="admErr" hidden></div><div class="acts">${ok?`<button class="btn" id="admOk">OK</button>`:""}<button class="btn ghost" id="admNo">${t("cancel")}</button></div>`;
  eyeify($("admBody"));
  $("admNo").onclick=()=>dAdm.close();
- if($("admOk"))$("admOk").onclick=async()=>{const v={};fields.forEach(f=>v[f.id]=f.type==="file"?($("x_"+f.id).files[0]||null):$("x_"+f.id).value);const err=await ok(v);if(err){$("admErr").textContent=err;$("admErr").hidden=false}else dAdm.close()};
+ if($("admOk"))$("admOk").onclick=async()=>{const v={};fields.forEach(f=>{if(f.html)return;v[f.id]=f.type==="file"?($("x_"+f.id).files[0]||null):$("x_"+f.id).value});const err=await ok(v);if(err){$("admErr").textContent=err;$("admErr").hidden=false}else dAdm.close()};
  (dAdm.open||dAdm.showModal())}
 function adminAct(a,id){const l=listings.find(x=>x.id===id);if(!l)return;
  if(a==="c")return blocksDlg(id);
