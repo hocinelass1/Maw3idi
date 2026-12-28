@@ -564,7 +564,6 @@ dialog#dAdm .wallet .row{border-color:rgba(255,255,255,.2)}
 /* ===== خريطة المنازل ===== */
 dialog#mapx{--bg:#030B1F;--surface:#0A1630;--line:#24375F;--ink:#F2F6FF;--muted:#9DB0D3;--sea:#5CC8FF;--sun:#FFFFFF;--sun-ink:#06102A;color-scheme:dark;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:100%;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);color:var(--ink);overflow:hidden}
 #mapx #mapBox{position:absolute;inset:0;background:#10182A}
-#mapx .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.9) contrast(.9) saturate(.7)}
 .mx-top{position:absolute;inset-block-start:0;inset-inline:0;z-index:1000;padding:calc(12px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
 .mx-top>*{pointer-events:auto}
 .mx-bar{display:flex;gap:10px;align-items:center}
@@ -577,7 +576,12 @@ dialog#mapx{--bg:#030B1F;--surface:#0A1630;--line:#24375F;--ink:#F2F6FF;--muted:
 .mx-chips button{flex:none;border:0;border-radius:999px;background:#0A1630;color:#fff;font:inherit;padding:10px 18px;cursor:pointer}
 .mx-chips button.on{background:#fff;color:#06102A;font-weight:700}
 .mx-bot{position:absolute;inset-block-end:0;inset-inline:0;z-index:1000}
-#mapx .mx-bot>.mx-round{margin:0 16px 12px;display:block}
+.mx-tools{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 16px 10px}
+.mx-tools .mx-round{display:grid;place-items:center}
+.mx-attr{font-size:.62rem;color:#8FA3CC;background:#030B1Fcc;border-radius:8px;padding:2px 8px}
+.mx-attr a{color:inherit;text-decoration:none}
+#mapx .mx-pin{padding:0;cursor:pointer}
+#mapx .mx-me{width:18px;height:18px;border-radius:50%;background:#2AA8F2;border:3px solid #fff;box-shadow:0 0 0 10px #2AA8F238}
 .mx-sheet{background:var(--surface);border-radius:28px 28px 0 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));box-shadow:0 -14px 30px -16px #000}
 .mx-grip{width:44px;height:5px;border-radius:9px;background:#3A4A6E;margin:0 auto 8px}
 .mx-count{padding:0 18px 8px;color:var(--muted);font-size:.9rem}
@@ -595,7 +599,7 @@ dialog#mapx{--bg:#030B1F;--surface:#0A1630;--line:#24375F;--ink:#F2F6FF;--muted:
 .mx-empty small{color:var(--muted)}
 #mapx .mx-empty .btn{border-radius:999px;width:100%}
 #mapx .mx-pin{background:none;border:0}
-#mapx .mx-pin span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#06102A;font-weight:700;font-size:.82rem;border-radius:999px;padding:5px 10px;box-shadow:0 4px 12px #000a}
+#mapx .mx-pin span{display:inline-block;white-space:nowrap;background:#fff;color:#06102A;font-weight:700;font-size:.82rem;border-radius:999px;padding:5px 10px;box-shadow:0 4px 12px #000a}
 #mapx .mx-pin.on span{background:#0590CC;color:#fff}
 </style>
 <script>try{var th=localStorage.getItem("marsa_theme");document.documentElement.dataset.theme=th||"light";var pl=localStorage.getItem("marsa_palette_v2");document.documentElement.dataset.palette=pl||"shore"}catch(e){document.documentElement.dataset.palette="shore"}</script>
@@ -958,20 +962,31 @@ function vfDlg(){admDlg(t("vfT"),[],async()=>{const f=$("vfFile").files[0];if(!f
   `<div class="note">${t("vfHint")}</div><label>${t("vfFileL")}<input type="file" id="vfFile" accept="image/*"></label>`)}
 function geoGrab(btn){if(!navigator.geolocation){toast(t("geoNo"));return}navigator.geolocation.getCurrentPosition(p=>{GEO={lat:p.coords.latitude,lng:p.coords.longitude};if(btn)btn.textContent="✓ "+t("geoOk");$("aMap")&&($("aMap").value="https://www.google.com/maps?q="+p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6))},()=>toast(t("geoNo")))}
 function loadLeaflet(){return new Promise((res,rej)=>{if(window.L)return res();const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";document.head.appendChild(c);const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+const MAP_STYLE="https://tiles.openfreemap.org/styles/dark";
+function loadMapGL(){return new Promise((res,rej)=>{if(window.maplibregl)return res();const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css";document.head.appendChild(c);const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js";sc.onload=()=>{try{maplibregl.setRTLTextPlugin("https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.min.js",true)}catch(e){}res()};sc.onerror=()=>{sc.remove();rej()};document.head.appendChild(sc)})}
+/* ألوان كحلية مثل التطبيق وأسماء الأماكن بلغة المستخدم */
+function paintMap(mp){((mp.getStyle()||{}).layers||[]).forEach(y=>{const id=y.id,set=(k,v)=>{try{mp.setPaintProperty(id,k,v)}catch(e){}};
+ if(y.type==="background")set("background-color","#0D1630");
+ else if(y.type==="fill"){if(/water/.test(id))set("fill-color","#06102A");else if(/park|wood|forest|grass|landcover/.test(id))set("fill-color","#10233A");else if(/building/.test(id))set("fill-color","#152245");else if(/land|residential/.test(id))set("fill-color","#101A38")}
+ else if(y.type==="line"){if(/water|river/.test(id))set("line-color","#06102A");else if(/boundary|admin/.test(id))set("line-color","#4A5C8C");else if(/casing/.test(id))set("line-color","#0D1630");else if(/motorway|trunk|primary|major/.test(id))set("line-color","#46598F");else if(/road|highway|street|transport|bridge|tunnel|minor|path/.test(id))set("line-color","#2A3A66")}
+ else if(y.type==="symbol"){const tf=JSON.stringify((y.layout||{})["text-field"]||"");if(!/name/.test(tf))return;
+  try{mp.setLayoutProperty(id,"text-field",["coalesce",["get","name:"+lang],["get","name:latin"],["get","name"]])}catch(e){}
+  set("text-color",/place|city|town/.test(id)?"#DCE6FF":"#8FA3CC");set("text-halo-color","#08112A");set("text-halo-width",1.4)}})}
 async function mapDlg(){
  let dg=$("mapx");if(!dg){dg=document.createElement("dialog");dg.id="mapx";document.body.appendChild(dg)}
+ const MX_GPS=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg>`;
  const chips=["mxAll","mxSea","mxFam","mxCheap"];
- dg.innerHTML=`<div id="mapBox"></div>
- <div class="mx-top"><div class="mx-bar"><label class="mx-s">${ic("search",20)}<input id="mxQ" type="search" placeholder="${t("mxPh")}" aria-label="${t("mxPh")}"></label><button type="button" class="mx-round" id="mxX" autofocus aria-label="${t("close")}">✕</button></div>
+ dg.innerHTML=`<div id="mapBox" tabindex="-1" autofocus style="outline:0"></div>
+ <div class="mx-top"><div class="mx-bar"><label class="mx-s">${ic("search",20)}<input id="mxQ" type="search" placeholder="${t("mxPh")}" aria-label="${t("mxPh")}"></label><button type="button" class="mx-round" id="mxX" aria-label="${t("close")}">✕</button></div>
  <div class="mx-chips">${chips.map((c,i)=>`<button type="button" data-mc="${c}"${i?"":' class="on"'}>${t(c)}</button>`).join("")}</div></div>
- <div class="mx-bot"><button type="button" class="mx-round" id="mxMe" aria-label="${t("mxMe")}">◎</button><div class="mx-sheet"><div class="mx-grip"></div><div id="mxList"></div></div></div>`;
+ <div class="mx-bot"><div class="mx-tools"><button type="button" class="mx-round" id="mxMe" aria-label="${t("mxMe")}">${MX_GPS}</button><small class="mx-attr" dir="ltr"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></small></div><div class="mx-sheet"><div class="mx-grip"></div><div id="mxList"></div></div></div>`;
  if(!dg.open)dg.showModal();
- let mp=null,layer=null,chip="mxAll",here=null,marks={},res=[];
+ let mp=null,pins=[],meDot=null,chip="mxAll",here=null,marks={},res=[];
  const ttl=l=>typeof l.title==="string"?l.title:(l.title[lang]||l.title.en),has=l=>l.lat!=null&&l.lng!=null,
  km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2),y=Math.sin((b[1]-a[1])*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a[0]*r)*Math.cos(b[0]*r)*y*y))};
  const shut=()=>{dg.close();if(mp){mp.remove();mp=null}dg.innerHTML=""};
  $("mxX").onclick=shut;dg.oncancel=e=>{e.preventDefault();shut()};
- const pick=id=>{dg.querySelectorAll(".mx-card").forEach(c=>c.classList.toggle("on",+c.dataset.id===id));Object.keys(marks).forEach(k=>{const e=marks[k].getElement();if(e)e.classList.toggle("on",+k===id)});const c=dg.querySelector(`.mx-card[data-id="${id}"]`);if(c)c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});const l=res.find(x=>x.id===id);if(mp&&l&&has(l))mp.panTo([l.lat,l.lng])};
+ const pick=id=>{dg.querySelectorAll(".mx-card").forEach(c=>c.classList.toggle("on",+c.dataset.id===id));Object.keys(marks).forEach(k=>{marks[k].getElement().classList.toggle("on",+k===id)});const c=dg.querySelector(`.mx-card[data-id="${id}"]`);if(c)c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});const l=res.find(x=>x.id===id);if(mp&&l&&has(l))mp.easeTo({center:[l.lng,l.lat],offset:[0,-70]})};
  function draw(fit){const q=$("mxQ").value.trim().toLowerCase();
   res=listings.filter(l=>!l.hidden&&(!q||(ttl(l)+" "+(t(l.area)||"")+" "+(l.owner||"")).toLowerCase().includes(q))&&(chip!=="mxSea"||l.beach<=0.5)&&(chip!=="mxFam"||(l.groups||[]).includes("family")));
   if(chip==="mxCheap")res.sort((a,b)=>a.price-b.price);else if(here)res.sort((a,b)=>(has(a)?km(here,[a.lat,a.lng]):1e9)-(has(b)?km(here,[b.lat,b.lng]):1e9));
@@ -980,17 +995,17 @@ async function mapDlg(){
   dg.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.stopPropagation();shut();openBook(+b.dataset.go)});
   dg.querySelectorAll(".mx-card").forEach(c=>c.onclick=()=>pick(+c.dataset.id));
   if($("mxAllB"))$("mxAllB").onclick=()=>{$("mxQ").value="";chip="mxAll";dg.querySelectorAll("[data-mc]").forEach(x=>x.classList.toggle("on",x.dataset.mc===chip));draw(true)};
-  if(!mp)return;layer.clearLayers();marks={};const bnd=[];
-  res.filter(has).forEach(l=>{const m=L.marker([l.lat,l.lng],{icon:L.divIcon({className:"mx-pin",html:`<span>${fmt(l.price||l.rm||l.ry||0)}</span>`,iconSize:null})}).addTo(layer);m.on("click",()=>pick(l.id));marks[l.id]=m;bnd.push([l.lat,l.lng])});
-  if(fit&&bnd.length)mp.fitBounds(bnd,{paddingTopLeft:[40,150],paddingBottomRight:[40,300],maxZoom:14})}
+  if(!mp)return;pins.forEach(m=>m.remove());pins=[];marks={};const bnd=[];
+  res.filter(has).forEach(l=>{const el=document.createElement("button");el.type="button";el.className="mx-pin";el.innerHTML=`<span>${fmt(l.price||l.rm||l.ry||0)}</span>`;el.onclick=e=>{e.stopPropagation();pick(l.id)};const m=new maplibregl.Marker({element:el}).setLngLat([+l.lng,+l.lat]).addTo(mp);pins.push(m);marks[l.id]=m;bnd.push([+l.lng,+l.lat])});
+  if(fit&&bnd.length){const bb=bnd.reduce((x,c)=>x.extend(c),new maplibregl.LngLatBounds(bnd[0],bnd[0]));mp.fitBounds(bb,{padding:{top:170,bottom:290,left:50,right:50},maxZoom:14,duration:600})}}
  $("mxQ").oninput=()=>draw(true);
  dg.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>{chip=b.dataset.mc;dg.querySelectorAll("[data-mc]").forEach(x=>x.classList.toggle("on",x===b));draw(true)});
- $("mxMe").onclick=()=>{if(!navigator.geolocation)return toast(t("mxGeoErr"));navigator.geolocation.getCurrentPosition(p=>{if(!mp)return;here=[p.coords.latitude,p.coords.longitude];L.circleMarker(here,{radius:8,color:"#fff",weight:3,fillColor:"#0590CC",fillOpacity:1}).addTo(mp);draw(false);mp.setView(here,13)},()=>toast(t("mxGeoErr")),{timeout:10000})};
+ $("mxMe").onclick=()=>{if(!navigator.geolocation)return toast(t("mxGeoErr"));navigator.geolocation.getCurrentPosition(p=>{if(!mp)return;here=[p.coords.latitude,p.coords.longitude];if(meDot)meDot.remove();const d=document.createElement("i");d.className="mx-me";meDot=new maplibregl.Marker({element:d}).setLngLat([here[1],here[0]]).addTo(mp);draw(false);mp.easeTo({center:[here[1],here[0]],zoom:13})},()=>toast(t("mxGeoErr")),{timeout:10000})};
  draw(false);
- try{await loadLeaflet()}catch(e){toast(t("mapErr"));return}
+ try{await loadMapGL()}catch(e){toast(t("mapErr"));return}
  if(!dg.open||!$("mapBox"))return;
- mp=L.map("mapBox",{zoomControl:false}).setView([36.89,6.9],11);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(mp);layer=L.layerGroup().addTo(mp);mp.attributionControl.setPosition("topleft");
- setTimeout(()=>{if(mp){mp.invalidateSize();draw(true)}},200)}
+ try{mp=new maplibregl.Map({container:"mapBox",style:MAP_STYLE,center:[6.9,36.89],zoom:10.5,attributionControl:false,dragRotate:false,pitchWithRotate:false})}catch(e){mp=null;toast(t("mapErr"));return}
+ mp.touchZoomRotate.disableRotation();mp.on("load",()=>{if(mp){paintMap(mp);mp.resize();draw(true)}});draw(true)}
 async function loadSubs(){SUBS=[];PH_MISS=[];if(me&&!admin&&me.ty==="owner"){try{const {data}=await sb.from("owner_subs").select("*").eq("owner_id",me.id).order("created_at",{ascending:false}).limit(10);SUBS=data||[];const p=await sb.from("profiles").select("sub_until").eq("id",me.id).single();if(p.data)me.su=p.data.sub_until;const lc=await sb.from("listing_contacts").select("listing_id");const have=new Set((lc.data||[]).map(x=>x.listing_id));PH_MISS=listings.filter(l=>l.owner_id===me.id&&!have.has(l.id))}catch(e){}}subBar();autoPush()}
 function subState(){const left=subLeft(me&&me.su),pend=SUBS.find(x=>x.status==="pending"),trial=!SUBS.some(x=>x.plan!=="trial"&&x.status==="active");
  const d=me&&me.su?new Date(me.su).toLocaleDateString(lang==="ar"?"ar-DZ":"en"):"";
@@ -1073,7 +1088,7 @@ async function enablePush(quiet){try{
 function updBar(){if($("updBar"))return;const d=document.createElement("div");d.id="updBar";d.setAttribute("role","status");d.innerHTML=`<span>${t("updAvail")}</span><button type="button" id="updGo">${t("updNow")}</button><button type="button" id="updLater" aria-label="${t("close")}">✕</button>`;document.body.appendChild(d);$("updGo").onclick=()=>location.reload();$("updLater").onclick=()=>d.remove()}
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register("sw.js").then(reg=>{const chk=()=>{try{reg.update()}catch(_){}};setInterval(chk,20*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;const busy=document.querySelector("dialog[open]")||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));if(busy){try{updBar()}catch(_){}}else location.reload()}})}
 
-const APP_V="v60",WHATS=["wn13","wn10","wn11","wn12"];
+const APP_V="v61",WHATS=["wn13","wn10","wn11","wn12"];
 function whatsNew(){let seen=null;try{seen=localStorage.getItem("seenV")}catch(_){}try{localStorage.setItem("seenV",APP_V)}catch(_){}
  if(!seen||seen===APP_V)return;
  $("admBody").innerHTML=`<h2>✨ ${t("wnT")}</h2><ul>${WHATS.map(k=>`<li>${t(k)}</li>`).join("")}</ul><div class="acts"><button class="btn" id="wnOk">${t("close")}</button></div>`;
@@ -1351,7 +1366,7 @@ function shareDlg(){
  const draw=()=>{try{new QRCode($("shQr"),{text:url,width:200,height:200,colorDark:"#0b2e38",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});const q=$("shQr");q.style.cssText+="background:#fff;padding:12px;border-radius:16px"}catch(e){}};
  if(window.QRCode)draw();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=draw;document.head.appendChild(sc)}
  (dAdm.open||dAdm.showModal())}
-function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v60</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
+function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v61</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
 function supDlg(kind){
  const cmp=kind==="complaint";
  $("admBody").innerHTML=`<h2>${cmp?"⚠️ "+t("m_cmp"):"✉️ "+t("m_msg")}</h2>${cmp?`<div class="note">${t("supCmpHint")}</div>`:""}<label>${t("supName")}<input id="sName" maxlength="80" value="${esc(me?me.name||"":"")}"></label><label>${t("supContact")}<input id="sCon" maxlength="120" dir="ltr" value="${esc(me?me.phone||"":"")}"></label><label>${t("supBody")}<textarea id="sBody" rows="5" maxlength="1000"></textarea></label><div class="note" id="sErr" hidden></div><div class="acts"><button class="btn sun" id="sGo" type="button">${t("supSend")}</button><button class="btn ghost" id="sNo" type="button">${t("cancel")}</button></div>`;
