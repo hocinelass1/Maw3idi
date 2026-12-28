@@ -541,6 +541,62 @@ dialog#dAdm.full .dl{max-height:100dvh!important;height:100%;box-sizing:border-b
 .tname{display:flex;align-items:center;gap:6px;font-weight:600;margin:2px 0}
 .legal h3{margin:14px 0 4px;font-size:1rem;color:var(--sea)}.legal p{margin:0;line-height:1.8}
 .stars{color:#e0a100}.stars b,.stars small{color:var(--ink)}.rvbox h3{margin:14px 0 6px}.rv{border-top:1px solid var(--line);padding:8px 0}.rv p{margin:4px 0 0}
+
+/* ===== تصميم الحسابات (نمط تطبيقات المحافظ) ===== */
+dialog#dAdm,#tdash{--bg:#030B1F;--bg2:#0A1630;--surface:#101C38;--line:#24375F;--ink:#F2F6FF;--muted:#9DB0D3;--sea:#5CC8FF;--sea2:#9BDcff;--sea-soft:#1A2A4C;--sun:#FFFFFF;--sun-ink:#06102A;--bad:#FF9C8F;--bad-soft:rgba(255,138,128,.2);--good:#7FE3B8;color-scheme:dark;color:var(--ink)}
+dialog#dAdm{background:var(--bg);border-color:var(--line)}
+#tdash{background:var(--bg);border-radius:24px;padding-inline:14px}
+dialog#dAdm .btn,#tdash .btn{border-radius:999px}
+dialog#dAdm .tiles,#tdash .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;background:var(--surface);border-radius:26px;padding:18px 8px}
+dialog#dAdm .tile,#tdash .tile{align-items:center;justify-content:flex-start;text-align:center;min-height:0;padding:0;border:0;background:none;box-shadow:none;gap:8px}
+dialog#dAdm .tile i,#tdash .tile i{width:64px;height:64px;border-radius:50%;background:var(--sea-soft);color:#C9DBFF}
+dialog#dAdm .tile:hover i,dialog#dAdm .tile:focus-visible i,#tdash .tile:hover i,#tdash .tile:focus-visible i{background:#0590CC;color:#fff}
+dialog#dAdm .tile b,#tdash .tile b{font-size:.84rem;line-height:1.4;font-weight:600}
+dialog#dAdm .tile .tn,#tdash .tile .tn{inset-block-start:-4px;inset-inline-end:calc(50% - 38px);background:var(--bg);border-radius:999px;padding:1px 7px;opacity:1}
+dialog#dAdm .tile .tn.hot,#tdash .tile .tn.hot{background:#E0453A}
+.bcard,dialog#dAdm .wallet{display:block;width:100%;text-align:start;border:1px solid #3D6FB8;border-radius:24px;padding:18px 20px;margin:12px 0;color:#fff;font:inherit;background:radial-gradient(120% 90% at 100% 100%,#0798D6 0,transparent 70%),linear-gradient(150deg,#0A1F55,#0A4A93)}
+.bcard{cursor:pointer;min-height:132px}
+.bcard small{display:block;opacity:.85;font-size:.9rem}
+.bcard b{display:block;font-family:var(--head);font-size:2.1rem;line-height:1.4;margin-block:6px}
+dialog#dAdm .wallet .meta,dialog#dAdm .wallet .wbal{color:#fff}
+dialog#dAdm .wallet .row{border-color:rgba(255,255,255,.2)}
+
+/* ===== خريطة المنازل ===== */
+dialog#mapx{--bg:#030B1F;--surface:#0A1630;--line:#24375F;--ink:#F2F6FF;--muted:#9DB0D3;--sea:#5CC8FF;--sun:#FFFFFF;--sun-ink:#06102A;color-scheme:dark;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:100%;max-height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--bg);color:var(--ink);overflow:hidden}
+#mapx #mapBox{position:absolute;inset:0;background:#10182A}
+#mapx .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.9) contrast(.9) saturate(.7)}
+.mx-top{position:absolute;inset-block-start:0;inset-inline:0;z-index:1000;padding:calc(12px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
+.mx-top>*{pointer-events:auto}
+.mx-bar{display:flex;gap:10px;align-items:center}
+#mapx .mx-s{flex:1;display:flex;flex-direction:row;align-items:center;gap:10px;margin:0;background:var(--surface);border-radius:999px;padding:4px 18px;box-shadow:0 10px 24px -12px #000;color:var(--muted)}
+#mapx .mx-s input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;padding:11px 0;margin:0}
+#mapx .mx-s:focus-within{box-shadow:0 0 0 2px var(--sea)}
+#mapx .mx-s input:focus,#mapx .mx-s input:focus-visible{outline:0}
+.mx-round{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:#0A1630;color:#fff;font-size:1.3rem;box-shadow:0 10px 24px -12px #000;cursor:pointer}
+.mx-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.mx-chips button{flex:none;border:0;border-radius:999px;background:#0A1630;color:#fff;font:inherit;padding:10px 18px;cursor:pointer}
+.mx-chips button.on{background:#fff;color:#06102A;font-weight:700}
+.mx-bot{position:absolute;inset-block-end:0;inset-inline:0;z-index:1000}
+#mapx .mx-bot>.mx-round{margin:0 16px 12px;display:block}
+.mx-sheet{background:var(--surface);border-radius:28px 28px 0 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));box-shadow:0 -14px 30px -16px #000}
+.mx-grip{width:44px;height:5px;border-radius:9px;background:#3A4A6E;margin:0 auto 8px}
+.mx-count{padding:0 18px 8px;color:var(--muted);font-size:.9rem}
+.mx-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 4px}
+.mx-card{flex:0 0 82%;max-width:340px;scroll-snap-align:center;display:flex;gap:12px;background:#122044;border:1px solid var(--line);border-radius:20px;padding:10px;cursor:pointer}
+.mx-card.on{border-color:var(--sea)}
+.mx-img{width:96px;flex:none;border-radius:14px;background:#1A2A4C center/cover;display:grid;place-items:center;color:var(--sea)}
+.mx-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mx-in b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-in small{color:var(--muted)}
+.mx-price{font-weight:700;color:var(--sea)}
+#mapx .mx-in .btn{padding:7px 14px;margin-top:4px;border-radius:999px;align-self:flex-start}
+.mx-empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:8px 22px}
+.mx-empty i{width:76px;height:76px;border-radius:50%;background:#122044;color:var(--sea);display:grid;place-items:center}
+.mx-empty small{color:var(--muted)}
+#mapx .mx-empty .btn{border-radius:999px;width:100%}
+#mapx .mx-pin{background:none;border:0}
+#mapx .mx-pin span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#06102A;font-weight:700;font-size:.82rem;border-radius:999px;padding:5px 10px;box-shadow:0 4px 12px #000a}
+#mapx .mx-pin.on span{background:#0590CC;color:#fff}
 </style>
 <script>try{var th=localStorage.getItem("marsa_theme");document.documentElement.dataset.theme=th||"light";var pl=localStorage.getItem("marsa_palette_v2");document.documentElement.dataset.palette=pl||"shore"}catch(e){document.documentElement.dataset.palette="shore"}</script>
 </head>
@@ -741,6 +797,8 @@ Object.assign(T.ar,{"poRipErr":"رقم RIP يجب أن يكون 20 رقمًا."}
 Object.assign(T.ar,{"balT": "رصيدي", "balAv": "الرصيد المتاح", "balPend": "رصيد معلّق", "balDone": "تم تحويله", "balAsk": "اطلب السحب", "balReqd": "طلب السحب وصلنا، وسنحوّل المبلغ إلى حسابك", "balSent": "تم إرسال طلب السحب", "balHint": "يصبح المبلغ متاحًا بعد انتهاء الإقامة أو الرحلة، وفي الدروس بعد 30 يومًا من بدايتها. التحويل تقوم به الإدارة.", "balNoAcct": "أدخل حساب استلام المال قبل طلب السحب", "balFrom": "متاح ابتداءً من", "balReady": "جاهز للسحب", "balEmpty": "لا توجد مبالغ بعد", "balReqAdm": "طلب سحب", "nf_money_req": "طلب سحب جديد: {i} دج", "tutTeacherPay": "ثمن الدرس يُدفع عبر الموقع", "lesFeeHint": "يدفعها التلميذ عند الحجز مع ثمن الدرس.", "g3": "سجّل الدخول وادفع على CCP أو RIB ثم ارفع الوصل. للمنزل والرحلة: رسوم {fee} وعربون هو جزء من الثمن. للدروس: رسوم {lfee} مع ثمن الدرس.", "g3C": "سجّل الدخول وادفع بالبطاقة الذهبية أو CIB. للمنزل والرحلة: رسوم {fee} وعربون هو جزء من الثمن. للدروس: رسوم {lfee} مع ثمن الدرس.", "g4": "بعد تأكيد الدفع يظهر لك رقم المالك أو الأستاذ في حسابك. في المنزل والرحلة تدفع الباقي نقدًا، وفي الدرس لا تدفع شيئًا آخر.", "st3": "استلم رقم المالك أو الأستاذ بعد تأكيد الدفع.", "aboutP2": "تدفع رسوم الحجز عبر الموقع، ومعها العربون للمنزل والرحلة (وهو جزء من الثمن) أو ثمن الدرس كاملًا. بعد تأكيد الدفع يظهر رقم المالك أو الأستاذ. باقي ثمن المنزل والرحلة يُدفع له نقدًا.", "cp5p": "راسلنا من صفحة «اتصل بنا» مع رقم الحجز. يُرجع المال إلى حساب استلام المال يدويًا. أجرة الكراء أو الرحلة المدفوعة نقدًا تُسوّى مع صاحبها مباشرة.", "cpLes": "ثمن الدرس المدفوع عبر الموقع يُرجع لك إذا طلبت الإلغاء قبل {days} أيام على الأقل من بداية الدرس، ولا يُرجع بعد ذلك لأنه يُحوَّل إلى الأستاذ. إذا ألغى الأستاذ يُرجع لك الثمن والرسوم."});
 Object.assign(T.ar,{"cpLesH":"الدروس"});
 Object.assign(T.ar,{"poOwners":"مستحقات المالكين والأساتذة"});
+Object.assign(T.ar,{"balTap": "اضغط لعرض التفاصيل وطلب السحب", "balRf": "مبلغ الاسترجاع", "balRfNone": "لا يوجد مبلغ في الانتظار"});
+Object.assign(T.ar,{"mxPh": "ابحث عن مكان أو منزل", "mxAll": "الكل", "mxSea": "قريب من البحر", "mxFam": "للعائلات", "mxCheap": "الأرخص", "mxMe": "موقعي", "mxBook": "احجز", "mxNoLoc": "الموقع غير محدد", "mxFrom": "منك", "mxNone": "لا توجد منازل هنا بعد", "mxNoneP": "جرّب كلمة أخرى أو اعرض كل المنازل", "mxShowAll": "اعرض كل المنازل", "mxGeoErr": "تعذّر معرفة موقعك. اسمح للموقع بذلك من إعدادات المتصفح"});
 Object.assign(T.en,{"m_priv": "Privacy policy", "m_canc": "Cancellation policy", "privT": "Privacy policy", "cancT": "Cancellation policy", "payAgree": "By paying you accept the cancellation policy", "signAgree": "By creating an account you accept the privacy policy", "pv1h": "What we collect", "pv1p": "Name, email and phone. Home booking: national ID number and ID card photo. Trip booking: birth certificate and ID card. Tutors: diploma photo. Lesson booking: the student’s first and last name, date of birth and a phone number.", "pv2h": "Why", "pv2p": "To create your account, verify identity and age, complete bookings and protect users from fraud. We do not sell your data or use it for advertising.", "pv3h": "Who sees it", "pv3p": "Documents are seen by the review team only, never by advertisers or visitors. Your name and phone are shown to the other party once payment is confirmed. A tutor’s name is shown on their ad.", "pv4h": "Services we rely on", "pv4p": "Supabase stores the data (servers in Europe), Render hosts the site, Chargily processes payments (we never see your card number), and Google Gemini powers the assistant and automatic document checks. Some data is therefore processed outside Algeria.", "pv5h": "How long", "pv5p": "We keep your data while your account exists and as bookings and disputes require. You can delete your account under My account. To delete document photos, contact us.", "pv6h": "Your rights", "pv6p": "You may ask to access, correct or delete your data, or object to its use (Law 18-07). Write to us from the Contact page. Minors book lessons through a guardian.", "cp1h": "Before paying", "cp1p": "You can cancel from your account at no cost.", "cp2h": "Booking fee", "cp2p": "The booking fee is not refunded if you cancel after payment is confirmed.", "cp3h": "Deposit (homes and trips)", "cp3p": "The deposit is {dep}% of the price. Fully refunded if you ask to cancel at least {days} days before the date, not after that. It is also returned after the stay or trip.", "cp4h": "If the owner or tutor cancels", "cp4p": "Everything you paid through the site is refunded: fee and deposit.", "cp5h": "Cancelling after payment", "cp5p": "Contact us with your booking number. Refunds are made manually. Rent, trip or lesson money paid in cash is settled with that person directly.", "rvT": "Customer reviews", "rateNow": "Rate", "rateThanks": "Thanks for your rating", "rateEarly": "You can rate after the trip date or once lessons start", "rateHint": "Do not include phone numbers or links.", "needSql2": "Run upgrade45.sql in Supabase first", "tl_bak": "Backup", "bkLast": "Last backup from this device:", "bkNever": "No backup from this device yet", "bkHint": "Take one every week. It holds accounts, ads, bookings and payments. No images and no national ID numbers.", "bkGo": "Download backup now", "bkWarn": "The file holds names and phone numbers. Keep it private, do not send it and never upload it to GitHub.", "bkDone": "Backup downloaded"});
 Object.assign(T.en,{"depL": "Deposit (part of the price)", "depHint": "Part of the stay price: you pay it now and it is taken off what you pay the owner. Refunded only if you cancel {d}+ days before arrival or the owner cancels", "calcStayHint": "Includes the deposit", "cashRest": "Rest in cash to the owner", "cashRestT": "Rest in cash to the trip owner", "tDepL": "Deposit (part of the price)", "cashGuest": "Cash to collect from guest", "cp3h": "Deposit (homes and trips)", "cp3p": "The deposit is {dep}% of the price and is part of it: you pay it on the site and pay the owner only the rest in cash. It is not returned after the stay or trip because it goes to the owner. It is refunded if you cancel at least {days} days before the date; not for late cancellation or no-show.", "cp4p": "Everything you paid through the site (fee and deposit) is refunded to the RIP or postal account you enter under “Payout account”.", "g3": "Sign in, pay to CCP or RIB and upload the receipt. Home or trip: {fee} fee plus a deposit that is part of the price. Lessons: {lfee} fee only.", "g3C": "Sign in and pay with Edahabia or CIB. Home or trip: {fee} fee plus a deposit that is part of the price. Lessons: {lfee} fee only.", "aboutP2": "You pay the booking fee (plus a deposit for homes and trips, part of the price); once payment is confirmed you see the owner’s or tutor’s phone and pay them the rest in cash.", "poT": "Payout account", "poPost": "Postal account", "poNum": "RIP (20 digits) or postal account number", "poFirst": "First name", "poLast": "Last name", "poAddr": "Address", "poKey": "Key (if any)", "poHint": "We send your earnings or refunds to this account. Choose RIP; if you have none, choose postal account and fill in your address.", "poNameErr": "Enter first and last name", "poCcpErr": "Invalid postal account number", "poAddrErr": "Enter your address", "poDue": "Earnings", "poRefund": "Refund", "poWait": "Waiting for transfer", "poDone": "Transferred", "poYouRefund": "You have a refund:", "poNeedAcct": "Enter your RIP or postal account under “Payout account” so we can send it.", "poOwners": "Owed to owners", "poRefunds": "Customer refunds", "poHist": "Completed transfers", "poNoAcct": "No account entered yet", "poMark": "Transferred", "poMarkQ": "Press OK only after you have actually sent the money. This cannot be undone.", "poRefL": "Transaction number (optional)", "poR_done": "Date passed", "poR_late": "Late cancellation by guest", "poR_early": "Early cancellation by guest", "poR_owner": "Cancelled by owner", "whoCx": "Who cancelled?", "whoOwner": "Owner or tutor", "whoCust": "Customer", "nf_money_sent": "{i} DZD was sent to your account", "nf_refund_acct": "You have a refund. Enter your RIP or postal account"});
 Object.assign(T.en,{"wn13": "Payout account (RIP or postal) for owners and refunds", "pv1p": "Name, email and phone. Home booking: national ID number and ID card photo. Trip booking: birth certificate and ID card. Tutors: diploma photo. Lesson booking: the student’s first and last name, date of birth and a phone number. To send you money: your RIP or postal account with first name, last name and address."});
@@ -748,6 +806,8 @@ Object.assign(T.en,{"poRipErr":"RIP must be 20 digits."});
 Object.assign(T.en,{"balT": "My balance", "balAv": "Available balance", "balPend": "Pending balance", "balDone": "Transferred", "balAsk": "Request withdrawal", "balReqd": "We received your request and will transfer the amount to your account", "balSent": "Withdrawal request sent", "balHint": "Money becomes available after the stay or trip ends, and for lessons 30 days after they start. The administration makes the transfer.", "balNoAcct": "Add your payout account before requesting", "balFrom": "Available from", "balReady": "Ready to withdraw", "balEmpty": "No amounts yet", "balReqAdm": "Withdrawal requested", "nf_money_req": "New withdrawal request: {i} DZD", "tutTeacherPay": "the lesson price is paid through the site", "lesFeeHint": "Paid by the student at booking, together with the lesson price.", "g3": "Sign in, pay to CCP or RIB and upload the receipt. Home or trip: {fee} fee plus a deposit that is part of the price. Lessons: {lfee} fee plus the lesson price.", "g3C": "Sign in and pay with Edahabia or CIB. Home or trip: {fee} fee plus a deposit that is part of the price. Lessons: {lfee} fee plus the lesson price.", "g4": "Once payment is confirmed you see the owner’s or tutor’s phone. For homes and trips you pay the rest in cash; for lessons there is nothing more to pay.", "st3": "Get the owner’s or tutor’s phone after payment is confirmed.", "aboutP2": "You pay the booking fee on the site, plus the deposit for homes and trips (part of the price) or the full lesson price. After confirmation you see the owner’s or tutor’s phone. The rest for homes and trips is paid to them in cash.", "cp5p": "Message us from “Contact us” with your booking number. Money is returned manually to your payout account. Rent or trip amounts paid in cash are settled with the owner directly.", "cpLes": "The lesson price paid on the site is refunded if you ask to cancel at least {days} days before the lessons start, not after that because it goes to the tutor. If the tutor cancels, price and fee are refunded."});
 Object.assign(T.en,{"cpLesH":"Lessons"});
 Object.assign(T.en,{"poOwners":"Owed to owners and tutors"});
+Object.assign(T.en,{"balTap": "Tap for details and withdrawal", "balRf": "Refund balance", "balRfNone": "Nothing waiting"});
+Object.assign(T.en,{"mxPh": "Search a place or a home", "mxAll": "All", "mxSea": "Near the sea", "mxFam": "Families", "mxCheap": "Cheapest", "mxMe": "My location", "mxBook": "Book", "mxNoLoc": "No location set", "mxFrom": "away", "mxNone": "No homes here yet", "mxNoneP": "Try another word or show all homes", "mxShowAll": "Show all homes", "mxGeoErr": "Could not get your location. Allow it in your browser settings"});
 Object.assign(IC,{users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 5a3.5 3.5 0 010 7M18 14.5a6.5 6.5 0 013.5 5.5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',stats:'<path d="M4 20V11M10 20V4M16 20v-6M22 20H2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'});
 
 let lang="ar", listings=[];
@@ -898,12 +958,39 @@ function vfDlg(){admDlg(t("vfT"),[],async()=>{const f=$("vfFile").files[0];if(!f
   `<div class="note">${t("vfHint")}</div><label>${t("vfFileL")}<input type="file" id="vfFile" accept="image/*"></label>`)}
 function geoGrab(btn){if(!navigator.geolocation){toast(t("geoNo"));return}navigator.geolocation.getCurrentPosition(p=>{GEO={lat:p.coords.latitude,lng:p.coords.longitude};if(btn)btn.textContent="✓ "+t("geoOk");$("aMap")&&($("aMap").value="https://www.google.com/maps?q="+p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6))},()=>toast(t("geoNo")))}
 function loadLeaflet(){return new Promise((res,rej)=>{if(window.L)return res();const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";document.head.appendChild(c);const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
-async function mapDlg(){const pts=LASTRES.filter(l=>l.lat!=null&&l.lng!=null);
- admDlg(t("mapT"),[],null,`<div class="meta">${pts.length?t("mapHint"):t("mapNone")}</div><div id="mapBox" style="height:60vh;border-radius:14px;overflow:hidden;margin:8px 0"></div><div class="acts"><button class="btn" onclick="dAdm.close()">${t("close")}</button></div>`);
- if(!pts.length)return;try{await loadLeaflet()}catch(e){$("mapBox").innerHTML=`<div class="note">${t("mapErr")}</div>`;return}
- const mp=L.map("mapBox").setView([pts[0].lat,pts[0].lng],11);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(mp);
- const bnd=[];pts.forEach(l=>{const ti=typeof l.title==="string"?l.title:(l.title[lang]||l.title.en);const m=L.marker([l.lat,l.lng]).addTo(mp);const d=document.createElement("div");d.innerHTML=`<b></b><br>${priceH(l)}<br><a href="#l${l.id}">${t("open")}</a>`;d.querySelector("b").textContent=ti;d.querySelector("a").onclick=()=>dAdm.close();m.bindPopup(d);bnd.push([l.lat,l.lng])});
- if(bnd.length>1)mp.fitBounds(bnd,{padding:[30,30]});setTimeout(()=>mp.invalidateSize(),250)}
+async function mapDlg(){
+ let dg=$("mapx");if(!dg){dg=document.createElement("dialog");dg.id="mapx";document.body.appendChild(dg)}
+ const chips=["mxAll","mxSea","mxFam","mxCheap"];
+ dg.innerHTML=`<div id="mapBox"></div>
+ <div class="mx-top"><div class="mx-bar"><label class="mx-s">${ic("search",20)}<input id="mxQ" type="search" placeholder="${t("mxPh")}" aria-label="${t("mxPh")}"></label><button type="button" class="mx-round" id="mxX" autofocus aria-label="${t("close")}">✕</button></div>
+ <div class="mx-chips">${chips.map((c,i)=>`<button type="button" data-mc="${c}"${i?"":' class="on"'}>${t(c)}</button>`).join("")}</div></div>
+ <div class="mx-bot"><button type="button" class="mx-round" id="mxMe" aria-label="${t("mxMe")}">◎</button><div class="mx-sheet"><div class="mx-grip"></div><div id="mxList"></div></div></div>`;
+ if(!dg.open)dg.showModal();
+ let mp=null,layer=null,chip="mxAll",here=null,marks={},res=[];
+ const ttl=l=>typeof l.title==="string"?l.title:(l.title[lang]||l.title.en),has=l=>l.lat!=null&&l.lng!=null,
+ km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2),y=Math.sin((b[1]-a[1])*r/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a[0]*r)*Math.cos(b[0]*r)*y*y))};
+ const shut=()=>{dg.close();if(mp){mp.remove();mp=null}dg.innerHTML=""};
+ $("mxX").onclick=shut;dg.oncancel=e=>{e.preventDefault();shut()};
+ const pick=id=>{dg.querySelectorAll(".mx-card").forEach(c=>c.classList.toggle("on",+c.dataset.id===id));Object.keys(marks).forEach(k=>{const e=marks[k].getElement();if(e)e.classList.toggle("on",+k===id)});const c=dg.querySelector(`.mx-card[data-id="${id}"]`);if(c)c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});const l=res.find(x=>x.id===id);if(mp&&l&&has(l))mp.panTo([l.lat,l.lng])};
+ function draw(fit){const q=$("mxQ").value.trim().toLowerCase();
+  res=listings.filter(l=>!l.hidden&&(!q||(ttl(l)+" "+(t(l.area)||"")+" "+(l.owner||"")).toLowerCase().includes(q))&&(chip!=="mxSea"||l.beach<=0.5)&&(chip!=="mxFam"||(l.groups||[]).includes("family")));
+  if(chip==="mxCheap")res.sort((a,b)=>a.price-b.price);else if(here)res.sort((a,b)=>(has(a)?km(here,[a.lat,a.lng]):1e9)-(has(b)?km(here,[b.lat,b.lng]):1e9));
+  $("mxList").innerHTML=res.length?`<div class="mx-count">${t("found")(res.length)}</div><div class="mx-row">${res.map(l=>`<div class="mx-card" data-id="${l.id}"><div class="mx-img" style="${l.img?`background-image:url('${esc(l.img)}')`:""}">${l.img?"":ic("home",30)}</div><div class="mx-in"><b>${esc(ttl(l))}</b><small>${[t(l.area),here&&has(l)?km(here,[l.lat,l.lng]).toFixed(1)+" "+t("km")+" "+t("mxFrom"):has(l)?"":t("mxNoLoc")].filter(Boolean).join(" · ")}</small><div class="mx-price">${priceH(l)}</div><button type="button" class="btn" data-go="${l.id}">${t("mxBook")}</button></div></div>`).join("")}</div>`
+   :`<div class="mx-empty"><i>${ic("home",30)}</i><b>${t("mxNone")}</b><small>${t("mxNoneP")}</small><button type="button" class="btn wide" id="mxAllB">${t("mxShowAll")}</button></div>`;
+  dg.querySelectorAll("[data-go]").forEach(b=>b.onclick=e=>{e.stopPropagation();shut();openBook(+b.dataset.go)});
+  dg.querySelectorAll(".mx-card").forEach(c=>c.onclick=()=>pick(+c.dataset.id));
+  if($("mxAllB"))$("mxAllB").onclick=()=>{$("mxQ").value="";chip="mxAll";dg.querySelectorAll("[data-mc]").forEach(x=>x.classList.toggle("on",x.dataset.mc===chip));draw(true)};
+  if(!mp)return;layer.clearLayers();marks={};const bnd=[];
+  res.filter(has).forEach(l=>{const m=L.marker([l.lat,l.lng],{icon:L.divIcon({className:"mx-pin",html:`<span>${fmt(l.price||l.rm||l.ry||0)}</span>`,iconSize:null})}).addTo(layer);m.on("click",()=>pick(l.id));marks[l.id]=m;bnd.push([l.lat,l.lng])});
+  if(fit&&bnd.length)mp.fitBounds(bnd,{paddingTopLeft:[40,150],paddingBottomRight:[40,300],maxZoom:14})}
+ $("mxQ").oninput=()=>draw(true);
+ dg.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>{chip=b.dataset.mc;dg.querySelectorAll("[data-mc]").forEach(x=>x.classList.toggle("on",x===b));draw(true)});
+ $("mxMe").onclick=()=>{if(!navigator.geolocation)return toast(t("mxGeoErr"));navigator.geolocation.getCurrentPosition(p=>{if(!mp)return;here=[p.coords.latitude,p.coords.longitude];L.circleMarker(here,{radius:8,color:"#fff",weight:3,fillColor:"#0590CC",fillOpacity:1}).addTo(mp);draw(false);mp.setView(here,13)},()=>toast(t("mxGeoErr")),{timeout:10000})};
+ draw(false);
+ try{await loadLeaflet()}catch(e){toast(t("mapErr"));return}
+ if(!dg.open||!$("mapBox"))return;
+ mp=L.map("mapBox",{zoomControl:false}).setView([36.89,6.9],11);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(mp);layer=L.layerGroup().addTo(mp);mp.attributionControl.setPosition("topleft");
+ setTimeout(()=>{if(mp){mp.invalidateSize();draw(true)}},200)}
 async function loadSubs(){SUBS=[];PH_MISS=[];if(me&&!admin&&me.ty==="owner"){try{const {data}=await sb.from("owner_subs").select("*").eq("owner_id",me.id).order("created_at",{ascending:false}).limit(10);SUBS=data||[];const p=await sb.from("profiles").select("sub_until").eq("id",me.id).single();if(p.data)me.su=p.data.sub_until;const lc=await sb.from("listing_contacts").select("listing_id");const have=new Set((lc.data||[]).map(x=>x.listing_id));PH_MISS=listings.filter(l=>l.owner_id===me.id&&!have.has(l.id))}catch(e){}}subBar();autoPush()}
 function subState(){const left=subLeft(me&&me.su),pend=SUBS.find(x=>x.status==="pending"),trial=!SUBS.some(x=>x.plan!=="trial"&&x.status==="active");
  const d=me&&me.su?new Date(me.su).toLocaleDateString(lang==="ar"?"ar-DZ":"en"):"";
@@ -986,7 +1073,7 @@ async function enablePush(quiet){try{
 function updBar(){if($("updBar"))return;const d=document.createElement("div");d.id="updBar";d.setAttribute("role","status");d.innerHTML=`<span>${t("updAvail")}</span><button type="button" id="updGo">${t("updNow")}</button><button type="button" id="updLater" aria-label="${t("close")}">✕</button>`;document.body.appendChild(d);$("updGo").onclick=()=>location.reload();$("updLater").onclick=()=>d.remove()}
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register("sw.js").then(reg=>{const chk=()=>{try{reg.update()}catch(_){}};setInterval(chk,20*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;const busy=document.querySelector("dialog[open]")||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));if(busy){try{updBar()}catch(_){}}else location.reload()}})}
 
-const APP_V="v57",WHATS=["wn13","wn10","wn11","wn12"];
+const APP_V="v60",WHATS=["wn13","wn10","wn11","wn12"];
 function whatsNew(){let seen=null;try{seen=localStorage.getItem("seenV")}catch(_){}try{localStorage.setItem("seenV",APP_V)}catch(_){}
  if(!seen||seen===APP_V)return;
  $("admBody").innerHTML=`<h2>✨ ${t("wnT")}</h2><ul>${WHATS.map(k=>`<li>${t(k)}</li>`).join("")}</ul><div class="acts"><button class="btn" id="wnOk">${t("close")}</button></div>`;
@@ -1227,7 +1314,7 @@ async function tutorsHub(){
  }else{
   const mb=await sb.from("lesson_bookings").select("*,tutors(title,subject)").order("created_at",{ascending:false}).limit(40);
   h+=`<h3>${t("tutMyLes")}</h3>`+((mb.data||[]).map(x=>`<div class="row" style="flex-wrap:wrap"><span><b>${esc((x.tutors&&x.tutors.title)||"")}</b><br><small class="meta">${esc(x.want_date)}${x.want_time?" "+esc(x.want_time):""} · ${fmt(x.subtotal)}</small><br>${stag(x.status)}</span><span class="acts">${x.status==="pending"?`<button class="btn ghost" data-lc="${x.id}">${t("tCancel")}</button>`:""}${x.status==="paid"?`<button class="btn" data-lph="${x.id}">${t("tOwnerPh")}</button>${rateBtn("tutor",x.id)}`:""}</span>
-   ${x.status==="pending"?(PAYON?`<div style="flex-basis:100%">${payBlk("lesson",x.id,"",x.fee)}</div>`:`<div style="flex-basis:100%"><div class="note">${t("tPayHint").replace("{n}",fmt(x.fee))}<br>${PAY.name?esc(PAY.name):""}${PAY.rib?`<br>RIB: <span dir="ltr">${esc(PAY.rib)}</span>`:""}<br>${t("refNote")}: <b>LSN-${x.id}</b>${x.fee_status==="submitted"?`<br>✓ ${t("ps_submitted")}`:""}</div><input type="file" accept="image/*" data-rf="${x.id}" aria-label="${t("tRcpt")}"><div class="acts"><button class="btn" data-rs="${x.id}">${t("tRcptSend")}</button></div></div>`):""}</div>`).join("")||`<div class="meta">${t("tNoRows")}</div>`);
+   ${x.status==="pending"?(PAYON?`<div style="flex-basis:100%">${payBlk("lesson",x.id,"",x.fee)}</div>`:`<div style="flex-basis:100%"><div class="note">${t("tPayHint").replace("{n}",fmt(x.fee))}<br>${PAY.name?esc(PAY.name):""}${PAY.ccp?`<br>CCP: <span dir="ltr">${esc(PAY.ccp)}</span> (${t("fKey")} ${esc(PAY.ccpKey||"")})`:""}${PAY.rib?`<br>RIP: <span dir="ltr">${esc(PAY.rib)}</span>`:""}<br>${t("refNote")}: <b>LSN-${x.id}</b>${x.fee_status==="submitted"?`<br>✓ ${t("ps_submitted")}`:""}</div><input type="file" accept="image/*" data-rf="${x.id}" aria-label="${t("tRcpt")}"><div class="acts"><button class="btn" data-rs="${x.id}">${t("tRcptSend")}</button></div></div>`):""}</div>`).join("")||`<div class="meta">${t("tNoRows")}</div>`);
   if(me.ty==="owner"&&me.ok==="tutor"){
    const ma=await sb.from("tutors").select("*").eq("owner_id",me.id).order("created_at",{ascending:false});
    const ob=await sb.rpc("lesson_owner_list");
@@ -1264,7 +1351,7 @@ function shareDlg(){
  const draw=()=>{try{new QRCode($("shQr"),{text:url,width:200,height:200,colorDark:"#0b2e38",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});const q=$("shQr");q.style.cssText+="background:#fff;padding:12px;border-radius:16px"}catch(e){}};
  if(window.QRCode)draw();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=draw;document.head.appendChild(sc)}
  (dAdm.open||dAdm.showModal())}
-function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v57</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
+function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v60</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
 function supDlg(kind){
  const cmp=kind==="complaint";
  $("admBody").innerHTML=`<h2>${cmp?"⚠️ "+t("m_cmp"):"✉️ "+t("m_msg")}</h2>${cmp?`<div class="note">${t("supCmpHint")}</div>`:""}<label>${t("supName")}<input id="sName" maxlength="80" value="${esc(me?me.name||"":"")}"></label><label>${t("supContact")}<input id="sCon" maxlength="120" dir="ltr" value="${esc(me?me.phone||"":"")}"></label><label>${t("supBody")}<textarea id="sBody" rows="5" maxlength="1000"></textarea></label><div class="note" id="sErr" hidden></div><div class="acts"><button class="btn sun" id="sGo" type="button">${t("supSend")}</button><button class="btn ghost" id="sNo" type="button">${t("cancel")}</button></div>`;
@@ -1345,9 +1432,9 @@ async function payoutDlg(after){if(!me)return authDlg();
   const r=await sb.rpc("set_payout",{p_method:v.m,p_account:n,p_key:v.k,p_first:v.f.trim(),p_last:v.l.trim(),p_address:v.ad.trim()});
   if(r.error)return errMsg(r.error.message);toast(t("saved2"));if(typeof after==="function")setTimeout(after,60)},`<div class="note">${t("poHint")}</div>${list}`);
  const sync=()=>{const c=$("x_m").value==="ccp";["x_ad","x_k"].forEach(i=>$(i).closest("label").hidden=!c)};$("x_m").onchange=sync;sync()}
-async function refundNote(){const box=$("rfNote");if(!box)return;try{const r=await sb.rpc("my_money"),w=(r.data||[]).filter(x=>x.direction==="refund"&&!x.done_at);if(!w.length)return;
- const a=await sb.from("payout_accounts").select("user_id").eq("user_id",me.id).maybeSingle();
- box.innerHTML=`<div class="note"><b>${t("poYouRefund")} ${fmt(w.reduce((s,x)=>s+ +x.amount,0))}</b><br>${t(a.data?"poWait":"poNeedAcct")}</div>`}catch(e){}}
+async function refundNote(){const box=$("rfNote");if(!box)return;try{const r=await sb.rpc("my_money"),w=(r.data||[]).filter(x=>x.direction==="refund"&&!x.done_at),sum=w.reduce((n,x)=>n+ +x.amount,0);
+ const ac=sum?await sb.from("payout_accounts").select("user_id").eq("user_id",me.id).maybeSingle():null;
+ box.innerHTML=`<button type="button" class="bcard" id="rfC"><small>${t("balRf")}</small><b>${fmt(sum)}</b><small>${t(sum?(ac.data?"poWait":"poNeedAcct"):"balRfNone")}</small></button>`;$("rfC").onclick=()=>payoutDlg()}catch(e){}}
 /* لوحة المال للإدارة */
 function moneyHtml(MV){const none=`<div class="meta">—</div>`,row=r=>`<div class="box"><div class="bh"><b>${fmt(r.amount)}</b><em>${t("bf_"+r.kind)} · ${r.booking_id}</em></div>${r.requested?`<div class="note"><b>${t("balReqAdm")}</b></div>`:""}<div class="meta">${esc(r.title||"")}<br>${esc(r.who||"")} <span dir="ltr">${esc(r.phone||"")}</span> · ${t("poR_"+r.reason)}<br>${r.account?acctText(r):`<b>${t("poNoAcct")}</b>`}</div>${r.account?`<div class="minis"><button type="button" class="mini go" data-mv="${r.direction}|${r.kind}|${r.booking_id}">${t("poMark")}</button></div>`:""}</div>`;
  const sect=(d,k)=>{const a=MV.filter(x=>x.direction===d&&!x.done_at).sort((x,y)=>(y.requested?1:0)-(x.requested?1:0));return `<h3 style="margin:12px 0 4px">${t(k)} (${a.length})</h3>`+(a.map(row).join("")||none)};
@@ -1358,6 +1445,10 @@ function moneyWire(MV){$("admBody").querySelectorAll("[data-mv]").forEach(b=>b.o
 /* لوحات أصحاب الحسابات: مربعات ثم قسم */
 let ownSec="home";
 const secOf=(k,title,html)=>`<section data-sec="${k}"${ownSec===k?"":" hidden"}>${pHead(title,'data-home')}${html}</section>`;
+const balCard=()=>`<button type="button" class="bcard" data-bal><small>${t("balAv")}</small><b id="bcV">…</b><small id="bcS">${t("balTap")}</small></button>`;
+async function fillBal(){const v=$("bcV");if(!v)return;try{const r=await sb.rpc("my_balance");if(r.error){v.textContent="—";return}const R=r.data||[],sum=k=>R.filter(x=>x.state===k).reduce((n,x)=>n+ +x.amount,0);v.textContent=fmt(sum("available"));$("bcS").textContent=t("balPend")+": "+fmt(sum("pending"))}catch(e){v.textContent="—"}}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-bal]"))balanceDlg()});
+const gTile=(id,icon,label)=>`<button type="button" class="tile" id="${id}"><i>${ic(icon,26)}</i><b>${label}</b></button>`;
 const hubHtml=(head,tiles,secs)=>`<div data-sec="home"${ownSec==="home"?"":" hidden"}>${head}<div class="tiles">${tiles.map(x=>tileHtml(x[0],x[1],x[2],x[3],x[4])).join("")}</div><div class="acts"><button class="btn ghost" onclick="dAdm.close()">${t("close")}</button></div></div>${secs.join("")}`;
 function hubWire(root,acts){const show=k=>{ownSec=k;root.querySelectorAll("[data-sec]").forEach(e=>e.hidden=e.dataset.sec!==k);dAdm.scrollTop=0};
  root.querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>{const k=b.dataset.tile;if(acts[k])acts[k]();else show(k)});
@@ -1397,7 +1488,7 @@ async function acctDlg(tab,force){
  const inboxBtn=`<div class="acts"><button class="btn ghost" id="inboxBtn" type="button">💬 ${t("inboxT")}</button></div>`;
  const vfCard=me.verified?`<div class="note"><b>✓ ${t("verifT")}</b></div>`:OVF&&OVF.status==="pending"?`<div class="note">${t("vfWait")}</div>`:`<div class="note">${OVF&&OVF.status==="rejected"?`<b>${t("vfNo")}</b> ${esc(OVF.note||"")}<br>`:""}${t("vfPrompt")}<div class="acts" style="margin-top:8px"><button class="btn ghost" id="vfBtn" type="button">${t("vfT")}</button></div></div>`;
  const g=admin?acctTab!=="owner":me.ty!=="owner";
- const body=g?`${inboxBtn}<div class="acts"><button class="btn ghost" id="editMe">${t("editInfo")}</button><button class="btn ghost" type="button" id="gTrips">${t("tMyBk")}</button><button class="btn ghost" type="button" id="gLes">${t("tutMyLes")}</button><button class="btn ghost" type="button" id="gPay">${t("poT")}</button></div><div id="rfNote"></div>${h3(t("myFavs"))}${frows||none(t("noFavs"))}${h3(t("bookingsT"))}${gb||none(t("noBookings"))}`
+ const body=g?`${inboxBtn}<div id="rfNote"></div><div class="tiles">${gTile("gTrips","calendar",t("tMyBk"))}${gTile("gLes","book",t("tutMyLes"))}${gTile("gPay","receipt",t("poT"))}${gTile("editMe","user",t("editInfo"))}</div>${h3(t("myFavs"))}${frows||none(t("noFavs"))}${h3(t("bookingsT"))}${gb||none(t("noBookings"))}`
   :`<div class="acts"><button class="btn sun" id="pubB">${t("publish")}</button></div>${none(t("pubHint"))}${row(t("sListings"),mine.length)}${row(t("sBookings"),onMine.length)}${row(t("sPending"),pend)}${inboxBtn}${vfCard}${earnH}${h3(t("myListings"))}${lrows||none(t("noListings"))}${h3(t("ownerBk"))}${ob||none(t("noBookings"))}`;
  $("admBody").innerHTML=`<h2>${avImg(me.avatar,36)}${me.avatar?"":"👤 "}${esc(me.name)}${admin?" · "+t("adminTag"):""}</h2>${me.phone?`<div class="meta" dir="ltr">${esc(me.phone)}</div>`:""}${admin?"":`<div class="acts" style="margin:6px 0"><button class="btn ghost" id="avBtn" type="button">📷 ${t("avChg")}</button></div>`}${me.blocked?`<div class="note">${t("blockedMsg")}</div>`:""}
  ${admin?`<div class="acts"><button class="btn sun" id="dashB">${t("dash")}</button></div>`:""}
@@ -1405,10 +1496,10 @@ async function acctDlg(tab,force){
  ${body}
  <div class="acts">${"Notification" in window&&"serviceWorker" in navigator&&Notification.permission!=="granted"?`<button class="btn ghost" id="pushB" type="button">${ic("bell",16)} ${t("pushBtn")}</button>`:""}<button class="btn ghost" id="pwBtn">${ic("lock",16)} ${t("changePass")}</button><button class="btn ghost" id="soBtn">${t("signOut")}</button>${admin?"":`<button class="btn ghost" id="delMe" type="button" style="color:#b3261e">${t("delMe")}</button>`}<button class="btn" onclick="dAdm.close()">${t("close")}</button></div>`;
  if(!g){
-  $("admBody").innerHTML=hubHtml(ownHead()+`<button type="button" class="ucard" data-tile="sub"><span><b>${t("subT")}</b><small dir="auto">${SS.txt}${SS.pend?" · "+t("subWait"):""}</small></span></button>`,
+  $("admBody").innerHTML=hubHtml(ownHead()+balCard()+`<button type="button" class="ucard" data-tile="sub"><span><b>${t("subT")}</b><small dir="auto">${SS.txt}${SS.pend?" · "+t("subWait"):""}</small></span></button>`,
    [["pub","plus",t("publish"),""],["ads","home",t("myListings"),mine.length],["ob","calendar",t("ownerBk"),onMine.length,pend>0],["msgs","mail",t("inboxT"),""],["bal","receipt",t("balT"),""],["sub","card",t("subT"),""],["me","user",t("account"),""]],
    [secOf("ads",t("myListings"),`<button class="btn sun wide" id="pubB" type="button">${t("publish")}</button><div class="meta">${t("pubHint")}</div>${lrows||none(t("noListings"))}`),secOf("ob",t("ownerBk"),ob||none(t("noBookings"))),secOf("me",t("account"),meList(OVF))]);
-  dashFull();hubWire($("admBody"),{pub:()=>{dAdm.close();$("addBtn").click()},msgs:inboxDlg,sub:subDlg,bal:balanceDlg});meWire()}
+  dashFull();hubWire($("admBody"),{pub:()=>{dAdm.close();$("addBtn").click()},msgs:inboxDlg,sub:subDlg,bal:balanceDlg});meWire();fillBal()}
  const q=x=>$("admBody").querySelectorAll(x);
  if($("gPay"))$("gPay").onclick=()=>payoutDlg();if(g&&!admin)refundNote();if($("gTrips"))$("gTrips").onclick=tripsHub;if($("gLes"))$("gLes").onclick=tutorsHub;
  q("[data-tab]").forEach(b=>b.onclick=()=>acctDlg(b.dataset.tab));
@@ -2125,12 +2216,12 @@ async function tripsHub(){
   const mt=await sb.from("trips").select("*").eq("owner_id",me.id).order("depart_date",{ascending:false});
   const ob=await sb.rpc("trip_owner_list"),vf=await sb.from("owner_verif").select("status,note").eq("owner_id",me.id).maybeSingle();
   const M=mt.data||[],O=ob.data||[];await loadSubs();const SS=subState(),none=`<div class="meta">${t("tNoRows")}</div>`;
-  B.innerHTML=hubHtml(ownHead()+`<button type="button" class="ucard" data-tile="sub"><span><b>${t("subT")}</b><small dir="auto">${SS.txt}${SS.pend?" · "+t("subWait"):""}</small></span></button>`,
+  B.innerHTML=hubHtml(ownHead()+balCard()+`<button type="button" class="ucard" data-tile="sub"><span><b>${t("subT")}</b><small dir="auto">${SS.txt}${SS.pend?" · "+t("subWait"):""}</small></span></button>`,
    [["pub","plus",t("addTripT"),""],["ads","home",t("tMyTrips"),M.length],["ob","calendar",t("tOwnBk"),O.length],["msgs","mail",t("inboxT"),""],["bal","receipt",t("balT"),""],["sub","card",t("subT"),""],["me","user",t("account"),""]],
    [secOf("ads",t("tMyTrips"),M.map(x=>`<div class="box"><div class="bh"><b>${esc(x.title)}</b><em class="${x.approved?"":"wait"}">${x.approved?x.paused?t("pausedT"):t("af_live"):t("tUnapp")}</em></div><div class="meta">${esc(x.depart_date)} · ${fmt(x.price)}</div><div class="minis"><button type="button" class="mini" data-tpz="${x.id}">${x.paused?t("resume"):t("pause")}</button><button type="button" class="mini bad" data-tdl="${x.id}">${t("del")}</button></div></div>`).join("")||none),
     secOf("ob",t("tOwnBk"),O.map(x=>`<div class="box"><div class="bh"><b>${esc(x.title)}</b>${st(x.status)}</div><div class="meta">${esc(x.guest_name||"")} · ${t(x.party==="family"?"tFamily":"tSolo")} · ${x.persons}${x.want_date?" · "+esc(x.want_date)+(x.want_time?" "+esc(x.want_time):""):""}</div>${x.status==="paid"?`<div class="minis"><button type="button" class="mini go" data-tph="${x.id}">${t("tGuestPh")}</button></div>`:""}</div>`).join("")||none),
     secOf("me",t("account"),meList(vf.data||null))]);
-  dashFull();hubWire(B,{pub:()=>{dAdm.close();addTripDlg()},msgs:inboxDlg,sub:subDlg,bal:balanceDlg});meWire()
+  dashFull();hubWire(B,{pub:()=>{dAdm.close();addTripDlg()},msgs:inboxDlg,sub:subDlg,bal:balanceDlg});meWire();fillBal()
  }else
  B.innerHTML=`<h2>🚤 ${t("tripMy")}</h2>${h}<div class="acts">${me.ty==="owner"&&!admin?`<button class="btn" id="tSubB">${t("tSubB")}</button>`:""}<button class="btn ghost" onclick="dAdm.close()">${t("close")}</button></div>`;
  if($("tSubB"))$("tSubB").onclick=()=>subDlg();wirePay(B);
@@ -2193,10 +2284,10 @@ function paintDash(){const box=$("tdash");if(!box||!TD||!isTutor())return;
  else if(tdTab==="money")body=`${subCard}<h3 class="td-h">${t("tdPays")}</h3>${payRows(TD.pays)}`;
  else body=`${vfCard}<div class="td-card"><h3>${esc(me.name)}</h3><div class="meta" dir="ltr">${esc(me.phone||"")}</div><div class="td-list"><button type="button" id="tdEdit">${t("editInfo")}</button><button type="button" id="tdPw">${t("changePass")}</button>${"Notification" in window&&"serviceWorker" in navigator&&Notification.permission!=="granted"?`<button type="button" id="tdPush">${t("pushBtn")}</button>`:""}<button type="button" id="tdOut">${t("signOut")}</button><button type="button" id="tdDel" class="bad">${t("delMe")}</button></div></div>`;
  box.innerHTML=`<header class="td-top"><div class="td-av">${me.avatar?avImg(me.avatar,52):esc((me.name||"?").trim().charAt(0))}</div><div><h2>${esc(me.name)}</h2><div class="meta">${t("tdRole")}${me.verified?" · ✓ "+t("verifT"):""}</div></div></header>
-  ${tdTab==="home"?`<div class="tiles">${[["students","users",t("tdStud"),les.length],["ads","book",t("tdAds"),ads.length,wait>0],["money","card",t("tdMoney"),""],["bal","receipt",t("balT"),""],["account","user",t("account"),""]].map(x=>tileHtml(x[0],x[1],x[2],x[3],x[4])).join("")}</div>`:pHead(t({students:"tdStud",ads:"tdAds",money:"tdMoney",account:"account"}[tdTab]),'data-tab="home"')}
+  ${tdTab==="home"?balCard()+`<div class="tiles">${[["students","users",t("tdStud"),les.length],["ads","book",t("tdAds"),ads.length,wait>0],["money","card",t("tdMoney"),""],["bal","receipt",t("balT"),""],["account","user",t("account"),""]].map(x=>tileHtml(x[0],x[1],x[2],x[3],x[4])).join("")}</div>`:pHead(t({students:"tdStud",ads:"tdAds",money:"tdMoney",account:"account"}[tdTab]),'data-tab="home"')}
   ${TD.deg===""?`<div class="td-card"><b>${t("degT")}</b><p class="meta">${t("degOnce")}</p><button class="btn sun" type="button" id="tdDeg">${t("degUp")}</button></div>`:""}${TD.err?`<div class="note">${t("tutDbOld")}</div>`:""}<div class="td-body">${body}</div>`;
  const q=x=>box.querySelectorAll(x),on=(id,f)=>{const e=$(id);if(e)e.onclick=f},run=async pr=>{const r=await pr;if(r&&r.error)toast(tutErr(r.error.message));await loadTutors()};
- q("[data-tab],[data-tile]").forEach(b=>b.onclick=()=>{if(b.dataset.tile==="bal")return balanceDlg();tdTab=b.dataset.tab||b.dataset.tile;paintDash()});
+ fillBal();q("[data-tab],[data-tile]").forEach(b=>b.onclick=()=>{if(b.dataset.tile==="bal")return balanceDlg();tdTab=b.dataset.tab||b.dataset.tile;paintDash()});
  q("[data-go]").forEach(b=>b.onclick=()=>{tdTab=b.dataset.go;paintDash()});
  q("[data-lph]").forEach(b=>b.onclick=async()=>{const r=await sb.rpc("lesson_contact",{p_id:+b.dataset.lph});if(r.data)alert((r.data.name||"")+"\n"+(r.data.phone||""));else toast(t("te_gen"))});
  q("[data-tpz]").forEach(b=>b.onclick=()=>run(sb.from("tutors").update({paused:b.dataset.v==="1"}).eq("id",+b.dataset.tpz)));
