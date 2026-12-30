@@ -672,6 +672,9 @@ header.top #bell[hidden]{display:none}
 </style>
 <script>try{var th=localStorage.getItem("marsa_theme");document.documentElement.dataset.theme=th||(matchMedia("(max-width:759px)").matches?"dark":"light");var pl=localStorage.getItem("marsa_palette_v2");document.documentElement.dataset.palette=pl||"shore"}catch(e){document.documentElement.dataset.palette="shore"}</script>
 <style>#admHome{display:none}body.isadm [data-page="home"]:not(#apHome){display:none!important}@media(min-width:760px){body.isadm[data-view="home"] #admHome{display:flex;justify-content:center;padding:60px 16px}}</style>
+<style>html{touch-action:manipulation}button:active,.adm:active,[data-tile]:active,#apNav>*:active{opacity:.6;transform:scale(.97)}
+html.netbusy body::after,html.netbusy dialog[open]::after{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;pointer-events:none;background:linear-gradient(90deg,transparent,#22a7ea,transparent) 0/50% 100% repeat-x;animation:netbar .9s linear infinite}
+@keyframes netbar{to{background-position:200% 0}}</style>
 </head>
 <body><div id="splash" aria-hidden="true"><svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="w2"><path d="M0 70 Q150 20 300 70 T600 70 T900 70 T1200 70 V140 H0Z" fill="#ffffff"/></svg><svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="w1"><path d="M0 70 Q150 20 300 70 T600 70 T900 70 T1200 70 V140 H0Z" fill="#f6b232"/></svg><img src="m30-192.png" alt=""><h1>Maw3idi</h1><p>موعدي</p></div>
 <div class="wrap">
@@ -789,7 +792,21 @@ header.top #bell[hidden]{display:none}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SUPABASE_URL="https://tmicxifthmehqplkznbb.supabase.co", SUPABASE_KEY="sb_publishable_ZYQscvo5H56mfnHBwS6T7A_JMBgAiV6";
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+/* ذاكرة قصيرة للقراءة: التنقل بين الصفحات فوري، وأي تعديل يمسحها */
+const RC=new Map(),RTTL=30000,READ_RPC=/\/rpc\/(ad_ratings|ad_reviews|admin_stats|any_candidate|boss_bookings|boss_staff_list|comm_total|gdocs_staff_list|guest_rating|is_admin|lesson_fee_list|lesson_owner_list|listing_status|money_list|msg_threads|my_access|my_balance|my_money|my_perms|my_role|trip_admin_all|trip_owner_list|trip_staff_list|tutor_pending_list)(\?|$)/;
+let netN=0,netT=0;
+function busy(d){netN+=d;if(netN>0){if(!netT)netT=setTimeout(()=>document.documentElement.classList.add("netbusy"),150)}else{clearTimeout(netT);netT=0;document.documentElement.classList.remove("netbusy")}}
+async function netRun(u,o,show){if(show)busy(1);try{return await fetch(u,o)}finally{if(show)busy(-1)}}
+function netFetch(url,opt={}){const u=String(url&&url.url||url),m=(opt.method||"GET").toUpperCase(),rest=u.includes("/rest/v1/");
+ const read=rest&&(m==="GET"||m==="HEAD"||m==="POST"&&READ_RPC.test(u));
+ if(!read){if(m==="GET"||m==="HEAD"||!(rest||u.includes("/functions/v1/")||u.includes("/storage/v1/")))return fetch(url,opt);
+  RC.clear();return netRun(url,opt,true).finally(()=>RC.clear())}
+ const h=new Headers(opt.headers||{}),k=[m,u,opt.body||"",h.get("authorization"),h.get("accept"),h.get("prefer"),h.get("range")].join("|");
+ let e=RC.get(k);
+ if(!e||Date.now()-e.t>RTTL){const{signal,...o}=opt;e={t:Date.now(),p:netRun(url,o,document.visibilityState==="visible")};RC.set(k,e);const me_=e;
+  e.p.then(r=>{if(!r.ok&&RC.get(k)===me_)RC.delete(k)},()=>{if(RC.get(k)===me_)RC.delete(k)})}
+ return e.p.then(r=>r.clone())}
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:netFetch}});
 let GEO=null,SEAS={},OVF=null,GRV=new Set(),LASTRES=[];const APK_URL="";let AUTH_NOTE="";let TUT=[],TUTQ="",B_TP=[],LESSON_FEE=200,FIX={},COMM_H=10,COMM_HM=10,COMM_HY=10,CX_PCT=5,CX_DAYS=2,COMM_T=10,COMM_L=10,VPRICE=1000,VFREE=365,PAYON=false,PAYM=["edahabia","cib"];let ADM_ENTRY=false;const ADM_APP=false;let ROLE=null;let DEP_PCT=10,DEP_DAYS=3,FEE_NIGHT=200,PRICE_W=1000,PRICE_M=3000,TRIAL_D=365,AUTO={master:true,listings:false,receipts:true,complaints:true,tutors:true,guard:false,max:0},PLANS={sea:{d:365,w:1000,m:3000},land:{d:365,w:1000,m:3000},tutor:{d:365,w:1000,m:3000}},SUBS=[];let UN={},UNM={},STT={},MYBK=[],Q={},pendingOpen=0;
 const POSTE="https://eccp.poste.dz";const CARD_PAY=false;let askingCode=false;const isPdf=x=>typeof x==="string"&&x.includes("/");const PHONE="0654810893"; let admin=false, me=null, PAY={}, adminTry=false, favs=new Set(), PH={}, RT={}, NF=[], lastN=-1;
 const IC={"home": "<path d=\"M3 11l9-7.5 9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/>", "book": "<path d=\"M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z\"/><path d=\"M4 19V5M9 7h6\"/>", "phone": "<path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z\"/>", "chat": "<path d=\"M21 12a8 8 0 01-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1121 12z\"/><path d=\"M8.5 11h7M8.5 14h4\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0014 0M12 18v3\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5\"/>", "moon": "<path d=\"M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z\"/>", "palette": "<path d=\"M12 3a9 9 0 000 18c1.4 0 2-1 2-2 0-1.6-1.4-1.8-1.4-3 0-1 .8-1.6 1.9-1.6H17a4 4 0 004-4C21 6.4 17 3 12 3z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10\" cy=\"7\" r=\"1\"/><circle cx=\"15\" cy=\"7.5\" r=\"1\"/>", "bell": "<path d=\"M6 16V11a6 6 0 0112 0v5l2 2H4z\"/><path d=\"M10 21h4\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z\"/>", "wifi": "<path d=\"M2.5 9a14 14 0 0119 0M5.5 12.5a9.5 9.5 0 0113 0M8.7 16a5 5 0 016.6 0\"/><circle cx=\"12\" cy=\"19\" r=\"1\" fill=\"currentColor\"/>", "snow": "<path d=\"M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2\"/>", "parking": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M10 16V8h3a2.5 2.5 0 010 5h-3\"/>", "kitchen": "<path d=\"M5 3v7a2 2 0 002 2v9M9 3v7a2 2 0 01-2 2M17 3c-2 2-2.5 5-2.5 8H17v10\"/>", "waves": "<path d=\"M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0\"/>", "calendar": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 018 0v3\"/>", "receipt": "<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>", "village": "<path d=\"M3 21V12l5-4 5 4v9M13 21v-7l4-3 4 3v7M2 21h20\"/>", "umbrella": "<path d=\"M3 12a9 9 0 0118 0z\"/><path d=\"M12 12v8a2 2 0 004 0M12 3v0\"/>", "mountain": "<path d=\"M3 20l6-11 4 6 3-4 5 9z\"/>", "up": "<path d=\"M12 19V5M5 12l7-7 7 7\"/>", "ban": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M5.6 5.6l12.8 12.8\"/>"};
@@ -1361,7 +1378,7 @@ async function enablePush(quiet){try{
 function updBar(){if($("updBar"))return;const d=document.createElement("div");d.id="updBar";d.setAttribute("role","status");d.innerHTML=`<span>${t("updAvail")}</span><button type="button" id="updGo">${t("updNow")}</button><button type="button" id="updLater" aria-label="${t("close")}">✕</button>`;document.body.appendChild(d);$("updGo").onclick=()=>location.reload();$("updLater").onclick=()=>d.remove()}
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register("sw.js").then(reg=>{const chk=()=>{try{reg.update()}catch(_){}};setInterval(chk,20*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;const busy=document.querySelector("dialog[open]")||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));if(busy){try{updBar()}catch(_){}}else location.reload()}})}
 
-const APP_V="v68",WHATS=["wn13","wn10","wn11","wn12"];
+const APP_V="v69",WHATS=["wn13","wn10","wn11","wn12"];
 function whatsNew(){let seen=null;try{seen=localStorage.getItem("seenV")}catch(_){}try{localStorage.setItem("seenV",APP_V)}catch(_){}
  if(!seen||seen===APP_V)return;
  $("admBody").innerHTML=`<h2>✨ ${t("wnT")}</h2><ul>${WHATS.map(k=>`<li>${t(k)}</li>`).join("")}</ul><div class="acts"><button class="btn" id="wnOk">${t("close")}</button></div>`;
@@ -1635,7 +1652,7 @@ function shareDlg(){
  const draw=()=>{try{new QRCode($("shQr"),{text:url,width:200,height:200,colorDark:"#0b2e38",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});const q=$("shQr");q.style.cssText+="background:#fff;padding:12px;border-radius:16px"}catch(e){}};
  if(window.QRCode)draw();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=draw;document.head.appendChild(sc)}
  (dAdm.open||dAdm.showModal())}
-function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v68</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
+function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v69</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
 function supDlg(kind){
  const cmp=kind==="complaint";
  $("admBody").innerHTML=`<h2>${cmp?"⚠️ "+t("m_cmp"):"✉️ "+t("m_msg")}</h2>${cmp?`<div class="note">${t("supCmpHint")}</div>`:""}<label>${t("supName")}<input id="sName" maxlength="80" value="${esc(me?me.name||"":"")}"></label><label>${t("supContact")}<input id="sCon" maxlength="120" dir="ltr" value="${esc(me?me.phone||"":"")}"></label><label>${t("supBody")}<textarea id="sBody" rows="5" maxlength="1000"></textarea></label><div class="note" id="sErr" hidden></div><div class="acts"><button class="btn sun" id="sGo" type="button">${t("supSend")}</button><button class="btn ghost" id="sNo" type="button">${t("cancel")}</button></div>`;
@@ -1900,7 +1917,16 @@ let dashTab="home";
 let dashCat="home";
 let WK={rev:[],G:[],ALL:[],TP:[]};
 function payCfgBox(){return `<h3 style="margin:12px 0 4px">${t("payCfg")}</h3><div class="acctbox">${PAY.ccp||PAY.rib?`${t("fName")}: <b>${esc(PAY.name||"")}</b>${PAY.ccp?`<br>CCP: <span dir="ltr">${esc(PAY.ccp)}</span> (${t("fKey")} ${esc(PAY.ccpKey||"")})`:""}${PAY.rib?`<br>RIB: <span dir="ltr">${esc(PAY.rib)}</span>`:""}`:t("noPay")}</div>`}
+/* تُرسل الطلبات معًا، ثم تقرأها اللوحة من الذاكرة */
+function dashWarm(){const go=x=>x.then(()=>{},()=>{}),t_=dashTab;
+ [sb.from("support_msgs").select("*").eq("status","new").order("created_at",{ascending:false}).limit(40),sb.from("owner_verif").select("*").eq("status","pending"),sb.from("bookings").select("*,listings(title,owner_id,owner_name)").order("created_at",{ascending:false}).limit(100),sb.from("profiles").select("*").limit(1000),sb.from("listings").select("id,title,owner_name,hidden,paused,price,approved").order("created_at",{ascending:false}).limit(300),sb.from("payout_requests").select("*").order("created_at",{ascending:false}).limit(50),sb.from("admin_withdrawals").select("*").order("created_at",{ascending:false}).limit(20),sb.from("owner_subs").select("*").order("created_at",{ascending:false}).limit(40),sb.from("complaints").select("*").order("created_at",{ascending:false}).limit(40),sb.rpc("comm_total"),sb.rpc("money_list")].forEach(go);
+ if(ROLE!=="admin")go(sb.rpc("my_perms"));
+ if(["home","work","pay"].includes(t_))[sb.rpc("trip_staff_list"),sb.rpc("gdocs_staff_list"),sb.rpc("trip_admin_all"),sb.from("trips").select("id,title,kind,depart_date,price,approved,hidden,paused").eq("approved",false).order("created_at"),sb.rpc("lesson_fee_list")].forEach(go);
+ if(t_==="list"||t_==="home")[sb.from("trips").select("*").order("created_at",{ascending:false}).limit(300),sb.from("tutors").select("*").order("created_at",{ascending:false}).limit(300)].forEach(go);
+ if(t_==="book")go(sb.rpc("boss_bookings"));
+ if(t_==="staff"||t_==="users")go(sb.rpc("boss_staff_list"))}
 async function dashDlg(tab){if(tab)dashTab=tab;
+ dashWarm();
  let SUP=[];try{const sq=await sb.from("support_msgs").select("*").eq("status","new").order("created_at",{ascending:false}).limit(40);SUP=sq.data||[]}catch(e){}
  let VF=[];try{const vq=await sb.from("owner_verif").select("*").eq("status","pending");VF=vq.data||[]}catch(e){}
  const [bk,us,ls,pq,aw,os,cm]=await Promise.all([sb.from("bookings").select("*,listings(title,owner_id,owner_name)").order("created_at",{ascending:false}).limit(100),sb.from("profiles").select("*").limit(1000),sb.from("listings").select("id,title,owner_name,hidden,paused,price,approved").order("created_at",{ascending:false}).limit(300),sb.from("payout_requests").select("*").order("created_at",{ascending:false}).limit(50),sb.from("admin_withdrawals").select("*").order("created_at",{ascending:false}).limit(20),sb.from("owner_subs").select("*").order("created_at",{ascending:false}).limit(40),sb.from("complaints").select("*").order("created_at",{ascending:false}).limit(40)]);
