@@ -4,6 +4,7 @@
 <link rel="icon" type="image/png" href="a31-192.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="a31-apple.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="موعدي إدارة"><meta name="theme-color" content="#0A3C96">
 <meta charset="utf-8"><meta name="google" content="notranslate"><meta http-equiv="Content-Language" content="ar">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(Math.min(screen.width,screen.height)<600)document.querySelector('meta[name="viewport"]').content="width=device-width, initial-scale=0.9, viewport-fit=cover"</script>
 <title>موعدي · الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Tajawal:wght@400;500;700;800&family=Reem+Kufi:wght@600&family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -889,122 +890,77 @@ body.vz #apNav .ap-qr{background:#0B2343;color:#fff;box-shadow:0 0 0 6px var(--s
 @media(max-height:740px){.vz-wh svg{display:none}.vz-phone .vz-keys{margin-top:10px}.vz-phone .vz-keys u{width:40px;height:40px}.vz-keys span{gap:2px}}
 
 #vzHi{display:none}
-@media(max-width:759px){
-:root:root body.vz,:root:root body.vz dialog#dAdm,:root:root body.vz dialog#dBook,:root:root body.vz dialog#dAdd,:root:root body.vz #qrx,:root:root body.vz #menu{--bg:#0F1030;--bg2:#23244F;--surface:#1B1C42;--line:#34366B;--ink:#FFFFFF;--muted:#ABACD6;--sea:#9D8CFF;--sea2:#C0B5FF;--sea-soft:#2E2C66;--sun:#FF8A65;--sun-ink:#1A0B06;--bad:#FF9C8F;--bad-soft:rgba(255,138,128,.2);--good:#7FE3B8;--navbg:#0F1030;--body:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--head:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;color-scheme:dark;color:var(--ink)}
-html:has(body.vz),:root:root body.vz{background:#0F1030}
-body.vz{font-family:var(--body)}
-:root:root body.vz dialog#dAdm,:root:root body.vz dialog#dBook,:root:root body.vz dialog#dAdd{background:var(--surface)!important;border-color:var(--line)}
-body.vz:before,body.vz:after{content:"";position:fixed;z-index:-1;width:300px;height:300px;border-radius:50%;filter:blur(80px);pointer-events:none}
-body.vz:before{top:-110px;right:-100px;background:#5B4BFF;opacity:.55}body.vz:after{bottom:40px;left:-140px;background:#FF6B6B;opacity:.35}
-body.vz header.top,body.vz[data-view=home] header.top{background:none;box-shadow:none;clip-path:none}
-body.vz header.top .hd-l{flex:1;display:flex;align-items:center;gap:10px}
-body.vz #vzHi{display:flex;flex-direction:column;order:1;flex:1;min-width:0;line-height:1.5}body.vz #vzHi small{color:var(--muted);font-size:.75rem}body.vz #vzHi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.vz #apAv{order:0}body.vz #apSupB,body.vz #apAiB{order:2}
-body.vz #apAv{background:linear-gradient(135deg,#FF8A65,#7C5CFF);color:#fff}
-body.vz #apSupB,body.vz header.top #bell{background:#ffffff17;border:1px solid #ffffff22;color:#fff}
-body.vz #apHome .vz-top{background:none;box-shadow:none;clip-path:none;padding:14px 0 0}
-body.vz .vz-feat{position:relative;display:block;width:100%;height:232px;border:0;padding:0;border-radius:34px;overflow:hidden;background:#1B1C42 center/cover;color:#fff;font:inherit;text-align:start;margin-top:4px}
+#logoBox svg,.ax-logo svg,.vz-cl svg{border-radius:22%}
+.ax-cards span{padding:0;background:none!important;width:84px}.ax-cards img{display:block;width:100%;margin:0;border-radius:22%;box-shadow:0 12px 24px -14px #0b2a4a99}
 .vz-sc{display:block;width:100%;height:100%}
-.vz-gl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-radius:24px;background:#0f103066;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff38}
-.vz-gl>span{min-width:0}.vz-gl b{display:block}.vz-gl small{display:block;opacity:.85}.vz-gl em{font-style:normal;font-weight:800;white-space:nowrap;background:#fff;color:#0F1030;border-radius:99px;padding:8px 13px;font-size:.85rem}
-body.vz .vz-tiles{gap:8px}
-body.vz .vz-tile{flex-direction:row;justify-content:center;gap:6px;padding:12px 4px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff1f;color:#fff;font-size:.85rem}
-body.vz .vz-tile.on{background:#fff;color:#0F1030;border-color:#fff}
-body.vz .vz-search{margin-top:12px;background:#ffffff0f;border:1px solid #ffffff1f;box-shadow:none;border-radius:30px}
-body.vz .vz-search .vz-f{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:20px}
-body.vz .vz-f>i{color:#FF9E7D}
-body.vz .vz-swap{background:#2A2B5C;color:#fff}
-body.vz .vz-go,body.vz .ax-sheet #admOk,body.vz .vz-login{background:linear-gradient(135deg,#FF8A65,#7C5CFF)!important;color:#fff;border-radius:20px}
-body.vz .vz-img{border-radius:26px;aspect-ratio:1}
-body.vz .vz-item{flex:0 0 calc(50% - 6px)}
-body.vz .vz-empty{background:#ffffff0a;border:1px solid #ffffff1f}
-body.vz .vz-row.solo{background:#ffffff12;border-color:#ffffff1f;border-radius:22px}
-body.vz .vz-code{background:linear-gradient(165deg,#6D5BFF,#241E6B)}body.vz .vz-code.g1{background:linear-gradient(165deg,#FF7A59,#7A2350)}body.vz .vz-code.g2{background:linear-gradient(165deg,#1FA5C4,#123A5E)}
-body.vz #apNav{inset-inline:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#1c1d45eb;border:1px solid #ffffff22;border-radius:32px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 6px;align-items:center;box-shadow:0 18px 40px -12px #000a}
-body.vz #apNav button:not(.ap-qr),:root[data-theme=dark] body.vz #apNav button:not(.ap-qr){color:#fff;opacity:.55;margin:0;border-radius:20px}
-body.vz #apNav button.on:not(.ap-qr),:root[data-theme=dark] body.vz #apNav button.on:not(.ap-qr){opacity:1;background:#ffffff1c}
-body.vz #apNav .ap-qr{margin:0;width:58px;height:58px;border-radius:21px;background:linear-gradient(135deg,#FF8A65,#7C5CFF);color:#fff;box-shadow:0 10px 24px -8px #7C5CFF}
-body.vz .vz-me{background:none;margin:0;padding:22px 2px 58px}
-body.vz .vz-face{background:linear-gradient(135deg,#FF8A65,#7C5CFF)}
-body.vz .vz-prog{background:#2A2B5C;border:1px solid #ffffff24;box-shadow:0 20px 40px -22px #000}
-body.vz .vz-bar{background:#ffffff1f}body.vz .vz-bar u{background:linear-gradient(90deg,#FF8A65,#7C5CFF)}
-body.vz .vz-group{background:#ffffff0f;border:1px solid #ffffff1c;border-radius:28px;padding:4px 10px}
-body.vz .vz-row>i{color:#C0B5FF}
-body.vz .vz-out{background:#ffffff14;border-radius:22px}
-body.vz .vz-wel:before{display:none}
-body.vz .vz-wh h2{color:#fff}body.vz .vz-wh p{color:var(--muted)}
-body.vz .vz-lw{background:#ffffff14}body.vz .vz-ways{color:#fff}
-body.vz .vz-bub{background:#2A2B5C;color:#fff}
-:root:root body.vz dialog#dAdm.authx,:root:root body.vz dialog#dAdm.authx .dl{background:radial-gradient(90% 40% at 90% 0%,#4B3CD0,transparent 70%),#0F1030!important}
-body.vz .ax-sheet{background:#1B1C42;border-top:1px solid #ffffff22;border-radius:34px 34px 0 0}
-body.vz .ax-seg{background:#ffffff12;border-radius:99px}body.vz .ax-seg button{border-radius:99px}body.vz .ax-seg button.on{background:#fff;color:#0F1030}
-body.vz .ax-sheet label.ax-f{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:22px}
-body.vz .ax-i{color:#FF9E7D}
-body.vz .ax-sheet #fbBox .btn{background:#ffffff14}
-}
+.vz-gl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:30px 18px 12px;background:linear-gradient(transparent,#06294acc);text-shadow:0 2px 8px #0008}
+.vz-gl>span{min-width:0}.vz-gl b{display:block}.vz-gl small{display:block;opacity:.9}.vz-gl em{font-style:normal;font-weight:800;white-space:nowrap;background:#fff;color:#0B2A4A;border-radius:99px;padding:6px 12px;font-size:.82rem;text-shadow:none}
 @media(max-width:759px){
-:root:root body.vz dialog#dAdm .tile i{background:#2E2C66!important;color:#C0B5FF!important}
-body.vz #fBook{background:linear-gradient(135deg,#FF8A65,#7C5CFF)!important;color:#fff!important;border:0}
-body.vz:not([data-view=home]) #vzHi small{display:none}body.vz:not([data-view=home]) #vzHi{visibility:hidden}
-body.vz .vz-login{font-size:.98rem}
-}
-#logoBox svg{border-radius:22%}
-@media(max-width:759px){
-body.vz #vzHi{flex-direction:row;align-items:center;gap:9px;order:0}
-body.vz #vzHi svg{width:46px;height:46px;flex:none}body.vz #vzHi span{display:flex;flex-direction:column;min-width:0}body.vz #vzHi b{font-size:1.15rem}
+:root:root body.vz,:root:root body.vz dialog#dAdm,:root:root body.vz dialog#dBook,:root:root body.vz dialog#dAdd,:root:root body.vz #qrx,:root:root body.vz #menu{--bg:#EAF6FF;--bg2:#DDF0FF;--surface:#FFFFFF;--line:#C8E4FA;--ink:#0B2A4A;--muted:#5C7A96;--sea:#1C9CF0;--sea2:#0A72C4;--sea-soft:#DDF0FF;--sun:#1C9CF0;--sun-ink:#fff;--bad:#C5362B;--bad-soft:rgba(197,54,43,.1);--good:#12825A;--navbg:#EAF6FF;--body:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--head:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;color-scheme:light;color:var(--ink)}
+html:has(body.vz),:root:root body.vz{background:#EAF6FF}
+body.vz{font-family:var(--body)}
+:root:root body.vz dialog#dAdm,:root:root body.vz dialog#dBook,:root:root body.vz dialog#dAdd{background:#fff!important;border-color:var(--line)}
+body.vz:before{content:"";position:fixed;z-index:-1;inset:0 0 auto;height:260px;background:linear-gradient(#BFE4FF,#EAF6FF00);pointer-events:none}
+body.vz header.top,body.vz[data-view=home] header.top{background:none;box-shadow:none;clip-path:none}
+body.vz header.top .hd-l{flex:1;display:flex;align-items:center;gap:8px}
+body.vz #vzHi{display:flex;align-items:center;gap:8px;order:0;flex:1;min-width:0;line-height:1.45}
+body.vz #vzHi svg{width:40px;height:40px;flex:none;border-radius:22%}body.vz #vzHi span{display:flex;flex-direction:column;min-width:0}body.vz #vzHi b{font-size:1.05rem;color:var(--ink);white-space:nowrap}body.vz #vzHi small{color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.vz:not([data-view=home]) #vzHi{visibility:hidden}body.vz:not([data-view=home]) #vzHi small{display:none}
-body.vz #apAv{order:3}
-body.vz .vz-tiles{gap:10px}
-body.vz .vz-tile{flex-direction:column;gap:6px;padding:8px 6px 10px;border-radius:26px}
-body.vz .vz-tile img{display:block;width:100%;max-width:96px;aspect-ratio:1;height:auto;margin:0;border-radius:22%}
-body.vz .vz-tile.on{background:#fff;color:#0F1030;box-shadow:0 12px 26px -12px #7C5CFF}
-.vz-phone{display:flex;flex-direction:column;min-height:clamp(320px,calc(100dvh - 398px),450px)}
-.vz-phone .vz-keys{margin-top:auto;padding-top:16px}
-}
-.ax-cards span{padding:0;background:none!important;width:92px}.ax-cards img{display:block;width:100%;margin:0;border-radius:22%;box-shadow:0 12px 24px -12px #000}
-body.vz .vz-wh svg{width:54px;height:54px;border-radius:22%}@media(max-height:740px){body.vz .vz-wh svg{display:none}}.ax-logo svg{border-radius:22%}.vz-cl svg{border-radius:22%}
-@media(max-width:759px){
-:root:root body.vz,:root:root body.vz dialog#dAdm,:root:root body.vz dialog#dBook,:root:root body.vz dialog#dAdd,:root:root body.vz #qrx,:root:root body.vz #menu{--bg:#080C36;--bg2:#1A2166;--surface:#121850;--line:#2F3C92;--muted:#A9B4E8;--sea:#8E8CFF;--sea2:#B9BEFF;--sea-soft:#232A7A;--sun:#4C8DFF;--sun-ink:#fff;--navbg:#080C36}
-html:has(body.vz),:root:root body.vz{background:#080C36}
-body.vz:before{background:#3B5BFF;opacity:.5}body.vz:after{background:#8B3BFF;opacity:.38}
-body.vz .vz-go,body.vz .ax-sheet #admOk,body.vz .vz-login,body.vz #fBook{background:linear-gradient(90deg,#B04CF2,#6A4DFF 55%,#2F9BFF)!important;box-shadow:0 10px 24px -12px #6A4DFF;border:1px solid #ffffff3d}
-body.vz .vz-go{display:flex;align-items:center;justify-content:center;position:relative}
-body.vz .vz-go:after{content:"‹";position:absolute;left:20px;font-size:1.7rem;line-height:1}[dir=ltr] body.vz .vz-go:after,html[dir=ltr] body.vz .vz-go:after{content:"›";left:auto;right:20px}
-body.vz #apNav{background:#131A5Aee;border-color:#3B49A8}
-body.vz #apNav .ap-qr{background:linear-gradient(140deg,#E066D8,#7A4DFF 60%,#4C7DFF);box-shadow:0 0 22px -2px #9B4DFF;border:1px solid #ffffff55}
-body.vz #apAv,body.vz .vz-face{background:linear-gradient(135deg,#C44CF0,#4C6DFF)}
-body.vz .vz-feat{height:212px;border:1px solid #4456C8;box-shadow:0 18px 34px -20px #2F9BFF;background-position:center}
-body.vz .vz-feat.ph .vz-gl{background:linear-gradient(transparent,#050A30dd);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;left:0;right:0;bottom:0;border-radius:0;padding:34px 20px 14px;text-shadow:0 2px 8px #000}
-body.vz .vz-tile{background:#121A58;border-color:#2F3C92}
-body.vz .vz-tile.on{background:linear-gradient(180deg,#E4F2FF,#A9CFFF);border-color:#CFE6FF;color:#0A1250;box-shadow:0 0 22px -4px #4C8DFF}
-body.vz .vz-search,body.vz .vz-group,body.vz .vz-prog{background:#111750;border-color:#2F3C92}
-body.vz .vz-search .vz-f,body.vz .ax-sheet label.ax-f{background:#161D60;border-color:#34409A}
-body.vz .vz-f>i,body.vz .ax-i,body.vz .vz-row>i{color:#C98BFF}
-body.vz .vz-swap{background:#232C82}
-body.vz .vz-bar u{background:linear-gradient(90deg,#B04CF2,#4C8DFF)}
-body.vz .ax-sheet{background:#121850;border-top-color:#3B49A8}
-:root:root body.vz dialog#dAdm.authx,:root:root body.vz dialog#dAdm.authx .dl{background:radial-gradient(90% 40% at 90% 0%,#3B4BE0,transparent 70%),#080C36!important}
-body.vz .vz-wel{gap:8px}
-body.vz .vz-phone{min-height:clamp(262px,calc(100dvh - 468px),420px)}
-body.vz .vz-phone .vz-keys{padding-top:10px}
-body.vz .vz-wb{margin-top:8px}
-body.vz .vz-lw{background:none}
-body.vz .vz-ways{display:flex;gap:8px;width:100%;max-width:420px;padding:0;direction:inherit}
-body.vz .vz-ways button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:6px 4px;border-radius:18px;border:1px solid #4456C8;background:#1A2270;color:#fff;font:600 .82rem var(--body);cursor:pointer;white-space:nowrap}
-body.vz .vz-ways button[data-way=g]{background:#fff;color:#0A1250;border-color:#fff}
-}
-@media(max-width:759px) and (max-height:740px){body.vz .vz-phone .vz-keys{margin-top:4px}body.vz .vz-phone .vz-keys u{width:38px;height:38px}body.vz .vz-wh h2{font-size:1.5rem}body.vz .vz-wel{gap:6px}}
-@media(max-width:759px){
+body.vz #apSupB,body.vz #apAiB{order:2}body.vz #apAv{order:3;background:linear-gradient(135deg,#5BC8FF,#1C8FF0);color:#fff}
+body.vz #apSupB,body.vz header.top #bell{background:#fff;border:1px solid var(--line);color:#0A72C4}
+body.vz #apHome .vz-top{background:none;box-shadow:none;clip-path:none;padding:10px 0 0}
+body.vz .vz-feat{position:relative;display:block;width:100%;height:180px;border:0;padding:0;margin-top:2px;border-radius:26px;overflow:hidden;background:#BFE4FF center/cover;color:#fff;font:inherit;text-align:start;box-shadow:0 14px 28px -18px #1C8FF0}
+body.vz .vz-tiles{gap:8px}
+body.vz .vz-tile{flex-direction:column;gap:4px;padding:6px 6px 8px;border-radius:22px;background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:.85rem}
+body.vz .vz-tile img{display:block;width:100%;max-width:78px;height:auto;aspect-ratio:1;margin:0;border-radius:22%}
+body.vz .vz-tile.on{background:#CDEAFF;border-color:#1C9CF0;color:#06375F;box-shadow:0 10px 22px -14px #1C8FF0}
+body.vz .vz-search{margin-top:10px;padding:11px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 30px -22px #0A72C4}
+body.vz .vz-search .vz-f{background:#F3FAFF;border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+body.vz .vz-f>i,body.vz .ax-i,body.vz .vz-row>i{color:#1C9CF0}
+body.vz .vz-swap{width:34px;height:34px;top:calc(50% - 21px);background:#fff;color:#0A72C4}
+body.vz .vz-go,body.vz .ax-sheet #admOk,body.vz .vz-login,body.vz #fBook{background:linear-gradient(90deg,#4FC6FF,#1C8FF0)!important;color:#fff!important;border:0;box-shadow:0 10px 20px -12px #1C8FF0}
+body.vz .vz-go{display:flex;align-items:center;justify-content:center;position:relative;padding:11px;border-radius:16px;font-size:.98rem}
+body.vz .vz-go:after{content:"‹";position:absolute;left:18px;font-size:1.5rem;line-height:1}html[dir=ltr] body.vz .vz-go:after{content:"›";left:auto;right:18px}
+body.vz .vz-img{border-radius:20px;aspect-ratio:1}body.vz .vz-item{flex:0 0 calc(48% - 6px)}
+body.vz .vz-code{min-height:200px;background:linear-gradient(170deg,#4FC6FF,#0A72C4)}body.vz .vz-code.g1{background:linear-gradient(170deg,#3D8BFF,#1B3FA8)}body.vz .vz-code.g2{background:linear-gradient(170deg,#22D3D0,#0B7C95)}
+body.vz .vz-empty{background:#fff}
+body.vz .vz-row.solo{background:#fff;border-color:var(--line);border-radius:18px}
+body.vz .vz-me{background:none;color:var(--ink);margin:0;padding:18px 2px 54px}body.vz .vz-me h2{color:var(--ink)}
+body.vz .vz-face{width:62px;height:62px;background:linear-gradient(135deg,#5BC8FF,#1C8FF0)}
+body.vz .vz-prog{padding:15px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -20px #0A72C4}
+body.vz .vz-bar{background:#DDF0FF}body.vz .vz-bar u{background:linear-gradient(90deg,#4FC6FF,#1C8FF0)}
+body.vz .vz-group{background:#fff;border:1px solid var(--line);border-radius:22px;padding:2px 10px}
+body.vz .vz-row{padding:13px 6px;font-size:.92rem}
+body.vz .vz-out{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px}
+body.vz .vz-wel{gap:8px;min-height:0;padding:4px 0 8px}body.vz .vz-wel:before{display:none}
+body.vz .vz-wh svg{width:46px;height:46px;border-radius:22%}body.vz .vz-wh h2{color:#0B2A4A;font-size:1.55rem;margin-top:2px}body.vz .vz-wh p{color:var(--muted);margin-top:0;font-size:.95rem}
 body.vz .vz-stage{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
-body.vz .vz-stage .vz-mock{width:auto;margin:0;flex:none}
-body.vz .vz-phone{min-height:clamp(340px,calc(100dvh - 290px),450px)}
-body.vz .vz-stage .vz-ways{display:flex;flex-direction:column;gap:14px;width:62px;flex:none}
-body.vz .vz-stage .vz-ways button{flex:none;flex-direction:column;gap:3px;width:62px;min-height:68px;padding:8px 0;border-radius:22px;border:0;color:#fff;font-size:.62rem;box-shadow:0 10px 22px -12px #000}
-body.vz .vz-stage .vz-ways button svg{width:24px;height:24px}
-body.vz .vz-stage .vz-ways button[data-way=g]{background:#fff;color:#0A1250}
-body.vz .vz-stage .vz-ways button[data-way=m]{background:linear-gradient(150deg,#FF6A5B,#D93025)}
-body.vz .vz-stage .vz-ways button[data-way=n]{background:linear-gradient(150deg,#C44CF0,#4C6DFF)}
+body.vz .vz-stage .vz-mock{width:auto;margin:0;flex:none;padding-top:4px}
+body.vz .vz-phone{width:218px;min-height:clamp(320px,calc(100dvh - 330px),420px);padding:10px 10px 12px;border-radius:32px;border-width:6px;background:linear-gradient(165deg,#6FD0FF 0%,#2C9BEF 50%,#1466C8 100%)}
+body.vz .vz-phone time{color:#fff;opacity:.85}body.vz .vz-num{font-size:1.28rem}
+body.vz .vz-phone .vz-keys{margin-top:auto;padding-top:8px;gap:8px 4px}body.vz .vz-phone .vz-keys u{width:40px;height:40px;background:#ffffff33;border-color:#ffffff55}body.vz .vz-phone .vz-keys .end u{background:#E0322B;border-color:#E0322B}
+body.vz .vz-stage .vz-ways{display:flex;flex-direction:column;gap:12px;width:58px;flex:none;padding:0}
+body.vz .vz-stage .vz-ways button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:58px;min-height:60px;padding:6px 0;border-radius:18px;border:1px solid var(--line);background:#fff;color:#0B2A4A;font:600 .6rem var(--body);cursor:pointer;white-space:nowrap;box-shadow:0 10px 20px -14px #0A72C4}
+body.vz .vz-stage .vz-ways button svg{width:21px;height:21px}
+body.vz .vz-stage .vz-ways button[data-way=n]{background:linear-gradient(150deg,#4FC6FF,#1C8FF0);border:0;color:#fff}
+body.vz .vz-wb{gap:12px;margin-top:8px}body.vz .vz-call{width:56px;height:56px;border-radius:18px}body.vz .vz-call .svg-i{width:26px;height:26px}
+body.vz .vz-lw{background:none;border-radius:18px}body.vz .vz-login{height:56px;border-radius:18px;font-size:.92rem}
+:root:root body.vz dialog#dAdm.authx,:root:root body.vz dialog#dAdm.authx .dl{background:linear-gradient(#BFE4FF,#EAF6FF 45%)!important}
+body.vz .ax-top{color:#0B2A4A;padding:12px 16px 14px}body.vz .ax-top h3{color:#0B2A4A;font-size:1.15rem}body.vz .ax-top p{font-size:.82rem;color:var(--muted);opacity:1}body.vz .ax-x{background:#fff;color:#0B2A4A;width:36px;height:36px}body.vz .ax-logo{margin-bottom:8px;font-size:1.1rem}body.vz .ax-cards{margin-top:10px}body.vz .ax-cards span{width:72px}
+body.vz .ax-sheet{background:#fff;border-top:1px solid var(--line);border-radius:28px 28px 0 0;padding:16px 16px 24px}body.vz .ax-sheet h2{font-size:1.05rem;margin-bottom:10px}
+body.vz .ax-seg{background:#E6F4FF;border-radius:99px}body.vz .ax-seg button{border-radius:99px;padding:8px 4px;font-size:.9rem}body.vz .ax-seg button.on{background:#fff;color:#0A72C4}
+body.vz .ax-sheet label.ax-f{background:#F3FAFF;border:1px solid var(--line);border-radius:16px;padding-block:8px;margin:10px 0}
+body.vz .ax-sheet #admOk{min-height:50px;border-radius:16px;font-size:1rem}body.vz .ax-sheet #fbBox .btn{background:#F3FAFF;border:1px solid var(--line);min-height:50px}
+body.vz #apNav{inset-inline:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));background:#fffffff2;border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:5px 4px;align-items:center;box-shadow:0 14px 30px -14px #0a72c466}
+body.vz #apNav button,:root[data-theme=dark] body.vz #apNav button{font-size:.64rem;gap:1px}
+body.vz #apNav button:not(.ap-qr),:root[data-theme=dark] body.vz #apNav button:not(.ap-qr){color:#6C8AA6;margin:0;padding:5px 0;border-radius:16px;opacity:1;background:none}
+body.vz #apNav button.on:not(.ap-qr),:root[data-theme=dark] body.vz #apNav button.on:not(.ap-qr){background:#DDF0FF;color:#0A72C4}
+body.vz #apNav button:not(.ap-qr) .svg-i{width:18px;height:18px;padding:1px 0;background:none!important;color:inherit!important}
+body.vz #apNav .ap-qr{margin:0;width:46px;height:46px;border-radius:16px;background:linear-gradient(140deg,#4FC6FF,#1C8FF0);color:#fff;border:0;box-shadow:0 8px 18px -8px #1C8FF0}
+body.vz #apNav .ap-qr .svg-i{width:22px;height:22px}
+:root:root body.vz dialog#dAdm .tile i{background:#DDF0FF!important;color:#0A72C4!important}
 }
+@media(max-width:759px) and (max-height:740px){body.vz .vz-wh svg{display:none}body.vz .vz-phone{min-height:clamp(300px,calc(100dvh - 300px),420px)}body.vz .vz-phone .vz-keys u{width:36px;height:36px}}
 </style>
 </head>
 <body><div id="splash" aria-hidden="true"><svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="w2"><path d="M0 70 Q150 20 300 70 T600 70 T900 70 T1200 70 V140 H0Z" fill="#ffffff"/></svg><svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="w1"><path d="M0 70 Q150 20 300 70 T600 70 T900 70 T1200 70 V140 H0Z" fill="#f6b232"/></svg><img src="a31-192.png" alt=""><h1>Maw3idi</h1><p>موعدي</p></div>
@@ -1707,6 +1663,7 @@ pcHome:"Show on home screen",pcYes:"Yes",pcNo:"No",pcShow:"Show on home",pcHide:
 Object.assign(IC,{compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',swap:'<path d="M7 4v16M7 4L4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/>',chev:'<path d="M9 5l7 7-7 7"/>',chevR:'<path d="M15 5l-7 7 7 7"/>',envl:'<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>',pad:'<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3"/>',idc:'<path d="M3 5h18v14H3zM7 15h4M9 12a1.5 1.5 0 100-3 1.5 1.5 0 000 3M14 10h4M14 14h4"/>',ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',hrt:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>',globe2:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',bel:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',msgq:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1121 12z"/>',usr:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',tick:'<path d="M4 6h16v4a2 2 0 000 4v4H4v-4a2 2 0 000-4zM14 6v12"/>',car:'<path d="M5 17h14M4 17v-5l2-5h12l2 5v5M7 17v2M17 17v2M4 12h16"/>',bed:'<path d="M3 18V7M3 14h18M21 18v-6a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>',cap:'<path d="M2 9l10-5 10 5-10 5zM6 11.5V16c3 2.5 9 2.5 12 0v-4.500M22 9v6"/>',boat:'<path d="M3 15h18l-2.5 4.500h-13zM12 3v12M12 4l6 8h-6M10 7l-4 6h4"/>',copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>'});
 Object.assign(T.ar,{vzOnAll:"على حجزك القادم",vzPhEmail:"example@gmail.com"});Object.assign(T.en,{vzOnAll:"on your next booking",vzPhEmail:"example@gmail.com"});
 const GSVG='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.6a4.8 4.8 0 01-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.6z"/><path fill="#34A853" d="M12 22.3c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1a6 6 0 01-5.7-4.2H2.8v2.7A10.4 10.4 0 0012 22.3z"/><path fill="#FBBC05" d="M6.3 14a6.2 6.2 0 010-3.9V7.4H2.8a10.4 10.4 0 000 9.3z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.9.5 4 1.6l3-3A10 10 0 0012 1.7 10.4 10.4 0 002.8 7.4l3.5 2.7A6 6 0 0112 5.9z"/></svg>';
+setTimeout(()=>dAdm.addEventListener("close",()=>{const a=document.activeElement;if(a&&a.tagName==="INPUT")a.blur()}),0);
 const VZ={cat:"trip",tab:"acc",q:{},promos:null,pat:0};
 const isVz=()=>!ADM_APP&&apRole()==="guest";
 const vzChev=()=>ic(lang==="ar"?"chevR":"chev",18);
@@ -1755,7 +1712,7 @@ Object.assign(T.ar,{vzMorning:"صباح الخير",vzEvening:"مساء الخي
 Object.assign(T.ar,{vzByMail:"البريد",vzNew:"حساب جديد",vzNoGg:"الدخول بـ Google غير مفعّل بعد، ادخل بالبريد"});Object.assign(T.en,{vzByMail:"Email",vzNew:"New account",vzNoGg:"Google sign-in is not enabled yet. Use your email"});
 const VZK={spk:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/></svg>',vid:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg>',mut:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 016 0v6a3 3 0 01-6 0zM6 11a6 6 0 0012 0M12 17v4M4 3l16 18"/></svg>',dots:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.5"/></svg>',end:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c5-5 13-5 18 0l-2.500 2.500-3.500-1.500v-2.500c-2-.700-4-.700-6 0V15l-3.500 1.500z" fill="currentColor"/></svg>',keys:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h.01M12 6h.01M17 6h.01M7 11h.01M12 11h.01M17 11h.01M7 16h.01M12 16h.01M17 16h.01M12 20.500h.01" stroke-width="3"/></svg>'};
 function vzWelcome(){return `<div class="vz-wel"><div class="vz-wh">${document.querySelector("#logoBox svg").outerHTML}<h2>${t("vzAlmost")}</h2><p>${vzWelcomeTxt()}</p></div>
- <div class="vz-stage"><div class="vz-mock" aria-hidden="true"><div class="vz-phone"><em></em><time>00:47</time><b dir="ltr" class="vz-num">0654 81 08 93</b><small>${t("vzSvc")}</small><div class="vz-keys">${[["spk","vzSpk"],["vid","vzVid"],["mut","vzMute"],["dots","apMore"],["end","vzEnd"],["keys","vzKeys"]].map(k=>`<span${k[0]==="end"?' class="end"':""}><u>${VZK[k[0]]}</u>${t(k[1])}</span>`).join("")}</div></div></div><div class="vz-ways"><button type="button" data-way="g">${GSVG}<span>Google</span></button><button type="button" data-way="m">${ic("envl",20)}<span>${t("vzByMail")}</span></button><button type="button" data-way="n">${ic("usr",20)}<span>${t("vzNew")}</span></button></div></div>
+ <div class="vz-stage"><div class="vz-mock" aria-hidden="true"><div class="vz-phone"><em></em><time>00:47</time><b dir="ltr" class="vz-num">0654 81 08 93</b><small>${t("vzSvc")}</small><div class="vz-keys">${[["spk","vzSpk"],["vid","vzVid"],["mut","vzMute"],["dots","apMore"],["end","vzEnd"],["keys","vzKeys"]].map(k=>`<span${k[0]==="end"?' class="end"':""}><u>${VZK[k[0]]}</u>${t(k[1])}</span>`).join("")}</div></div></div><div class="vz-ways"><button type="button" data-way="g">${GSVG}<span>Google</span></button><button type="button" data-way="n">${ic("usr",20)}<span>${t("vzNew")}</span></button></div></div>
  <div class="vz-wb"><a class="vz-call" href="tel:+213654810893" aria-label="${t("vzCallUs")}">${ic("ph",26)}</a><div class="vz-lw"><button type="button" class="vz-login" id="vzLoginB">${t("vzInOrUp")}</button></div></div></div>`}
 function vzPct(){const p=[me.name&&!me.name.includes("@"),me.email,me.phone,me.avatar];return Math.round(p.filter(Boolean).length/p.length*100)}
 async function vzWay(w){if(w==="n")return typeDlg();if(w==="g"){const x=await authExt();if(x.google)return oauthLogin("google","","");authDlg(false);return toast(t("vzNoGg"))}authDlg(false)}
@@ -1797,7 +1754,7 @@ function authShell(mode){const b=$("admBody"),h2=b.querySelector("h2"),sub=mode=
  const card=(k,c)=>`<span class="${c}"><img src="${VZI[k]}" alt=""></span>`;
  b.innerHTML=`<div class="ax-top"><button type="button" class="ax-x" aria-label="${t("close")}">✕</button><div class="ax-logo">${document.querySelector("#logoBox svg").outerHTML}<b>${t("brand")}</b></div><h3>${t("vzOffers")}</h3><p>${t("vzOffersP")}</p><div class="ax-cards" aria-hidden="true">${card("home","a")}${card("trip","b")}${card("les","c")}</div></div>`;
  sheet.insertAdjacentHTML("afterbegin",`<h2>${t("vzInOrUp")}</h2><div class="ax-seg"><button type="button" data-m="in" class="${mode==="in"?"on":""}">${t("vzIn")}</button><button type="button" data-m="up" class="${mode==="in"?"":"on"}">${t("vzUp")}</button></div>${sub?`<div class="ax-sub">${sub}</div>`:""}`);
- b.appendChild(sheet);dAdm.classList.add("authx");dAdm.classList.remove("full");
+ b.appendChild(sheet);dAdm.classList.add("authx");setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==="INPUT")a.blur()},0);dAdm.classList.remove("full");
  if(mode==="in"&&$("admOk"))$("admOk").textContent=t("vzIn");
  b.querySelector(".ax-x").onclick=()=>dAdm.close();
  b.querySelectorAll(".ax-seg button").forEach(x=>x.onclick=()=>{if(x.classList.contains("on"))return;x.dataset.m==="in"?authDlg(false):typeDlg()});
@@ -1979,7 +1936,7 @@ async function enablePush(quiet){try{
 function updBar(){if($("updBar"))return;const d=document.createElement("div");d.id="updBar";d.setAttribute("role","status");d.innerHTML=`<span>${t("updAvail")}</span><button type="button" id="updGo">${t("updNow")}</button><button type="button" id="updLater" aria-label="${t("close")}">✕</button>`;document.body.appendChild(d);$("updGo").onclick=()=>location.reload();$("updLater").onclick=()=>d.remove()}
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register("sw.js").then(reg=>{const chk=()=>{try{reg.update()}catch(_){}};setInterval(chk,20*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;const busy=document.querySelector("dialog[open]")||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));if(busy){try{updBar()}catch(_){}}else location.reload()}})}
 
-const APP_V="v81",WHATS=["wn13","wn10","wn11","wn12"];
+const APP_V="v82",WHATS=["wn13","wn10","wn11","wn12"];
 function whatsNew(){let seen=null;try{seen=localStorage.getItem("seenV")}catch(_){}try{localStorage.setItem("seenV",APP_V)}catch(_){}
  if(!seen||seen===APP_V)return;
  $("admBody").innerHTML=`<h2>✨ ${t("wnT")}</h2><ul>${WHATS.map(k=>`<li>${t(k)}</li>`).join("")}</ul><div class="acts"><button class="btn" id="wnOk">${t("close")}</button></div>`;
@@ -2253,7 +2210,7 @@ function shareDlg(){
  const draw=()=>{try{new QRCode($("shQr"),{text:url,width:200,height:200,colorDark:"#0b2e38",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});const q=$("shQr");q.style.cssText+="background:#fff;padding:12px;border-radius:16px"}catch(e){}};
  if(window.QRCode)draw();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=draw;document.head.appendChild(sc)}
  (dAdm.open||dAdm.showModal())}
-function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v81</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
+function aboutDlg(){$("admBody").innerHTML=`<h2>ℹ️ ${t("aboutT")}</h2><p>${t("aboutP1")}</p><p>${t("aboutP2")}</p><div class="row"><span>${t("aboutV")}</span><b dir="ltr">2.0 · v82</b></div><div class="acts"><button class="btn" id="abX" type="button">${t("close")}</button></div>`;$("abX").onclick=()=>dAdm.close();(dAdm.open||dAdm.showModal())}
 function supDlg(kind){
  const cmp=kind==="complaint";
  $("admBody").innerHTML=`<h2>${cmp?"⚠️ "+t("m_cmp"):"✉️ "+t("m_msg")}</h2>${cmp?`<div class="note">${t("supCmpHint")}</div>`:""}<label>${t("supName")}<input id="sName" maxlength="80" value="${esc(me?me.name||"":"")}"></label><label>${t("supContact")}<input id="sCon" maxlength="120" dir="ltr" value="${esc(me?me.phone||"":"")}"></label><label>${t("supBody")}<textarea id="sBody" rows="5" maxlength="1000"></textarea></label><div class="note" id="sErr" hidden></div><div class="acts"><button class="btn sun" id="sGo" type="button">${t("supSend")}</button><button class="btn ghost" id="sNo" type="button">${t("cancel")}</button></div>`;

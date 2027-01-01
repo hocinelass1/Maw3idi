@@ -1,4 +1,4 @@
-const V="admin-v81",SHELL=["./","index.html","offline.html","manifest.json","a31-192.png","a31-512.png"];
+const V="admin-v82",SHELL=["./","index.html","offline.html","manifest.json","a31-192.png","a31-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}))});
 self.addEventListener("message",e=>{if(e.data==="skip")self.skipWaiting()});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
