@@ -1,4 +1,4 @@
-const V="admin-v76",SHELL=["./","index.html","offline.html","manifest.json","a30-192.png","a30-512.png"];
+const V="admin-v81",SHELL=["./","index.html","offline.html","manifest.json","a31-192.png","a31-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}))});
 self.addEventListener("message",e=>{if(e.data==="skip")self.skipWaiting()});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
@@ -10,6 +10,6 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL
  e.waitUntil(net.catch(()=>{}));
  e.respondWith(Promise.race([net.catch(back),slow]))});
 self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(_){}
- e.waitUntil(self.registration.showNotification(d.title||"موعدي",{body:d.body||"",icon:"a30-192.png",badge:"a30-192.png",dir:"rtl",lang:"ar",data:{url:d.url||"/admin/"}}))});
+ e.waitUntil(self.registration.showNotification(d.title||"موعدي",{body:d.body||"",icon:"a31-192.png",badge:"a31-192.png",dir:"rtl",lang:"ar",data:{url:d.url||"/admin/"}}))});
 self.addEventListener("notificationclick",e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.url)||"/admin/";
  e.waitUntil(clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>{for(const c of l){if("focus" in c)return c.focus()}return clients.openWindow(u)}))});
