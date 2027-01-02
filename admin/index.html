@@ -1054,6 +1054,69 @@ body.sk .sk-2{margin-top:8px;border:1px solid var(--line);background:var(--field
 body.sk footer{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);color:var(--muted)}
 body.sk footer .lang{background:var(--surface);border-color:var(--line);color:var(--ink)}
 }
+
+/* الحاسوب: نفس تصميم الهاتف */
+@media(min-width:760px){
+:root:root:root body,:root:root:root body dialog#dAdm,:root:root:root body dialog#dBook,:root:root:root body dialog#dAdd,:root:root:root body #qrx,:root:root:root body #menu{--bg:#EAF6FF;--bg2:#DDF0FF;--surface:#FFFFFF;--line:#C8E4FA;--ink:#0B2A4A;--muted:#5C7A96;--sea:#1C8FF0;--sea2:#0A72C4;--sea-soft:#DDF0FF;--sun:#1C9CF0;--sun-ink:#fff;--field:#F3FAFF;--sel:#CDEAFF;--glow:#BFE4FF;--navbg:#EAF6FF;--shadow:0 14px 30px -22px #0A5A9C;--body:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--head:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;color-scheme:light;color:var(--ink)}
+:root:root:root[data-theme=dark] body,:root:root:root[data-theme=dark] body dialog#dAdm,:root:root:root[data-theme=dark] body dialog#dBook,:root:root:root[data-theme=dark] body dialog#dAdd,:root:root:root[data-theme=dark] body #qrx,:root:root:root[data-theme=dark] body #menu{--bg:#07172B;--bg2:#0D2440;--surface:#10294A;--line:#23456E;--ink:#EAF4FF;--muted:#9DB9D8;--sea:#4FC6FF;--sea2:#8AD8FF;--sea-soft:#173A63;--sun:#1C9CF0;--sun-ink:#fff;--field:#0B2040;--sel:#1B4A7C;--glow:#113560;--navbg:#07172B;--bad:#FF9C8F;--bad-soft:rgba(255,138,128,.18);--good:#7FE3B8;--shadow:0 14px 30px -20px #000;color-scheme:dark;color:var(--ink)}
+html:root:root:root,:root:root:root body{background:var(--bg)!important}
+body{font-family:var(--body)}
+body:before{content:"";position:fixed;z-index:-1;inset:0 0 auto;height:380px;background:linear-gradient(var(--glow),transparent);pointer-events:none}
+:root:root body header.top{background:none;box-shadow:none;clip-path:none}
+:root:root body #nav{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);top:8px;height:50px;margin:0;padding:0 5px;align-items:center}
+:root:root body #nav a{border-radius:16px;color:var(--muted);border:0;box-shadow:none}
+:root:root body #nav a.on{background:linear-gradient(90deg,#4FC6FF,#1C8FF0);color:#fff;border:0}
+:root:root body #nav a.on b{color:#fff;background:none}
+body #apAv{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:0;overflow:hidden;background:linear-gradient(135deg,#5BC8FF,#1C8FF0);color:#fff;font:700 .85rem var(--body);cursor:pointer}
+body .btn.sun,body .btn:not(.ghost):not(.bad),body #admOk{background:linear-gradient(90deg,#4FC6FF,#1C8FF0);color:#fff;border:0;box-shadow:0 10px 20px -12px #1C8FF0}
+body .btn.ghost{background:var(--surface);color:var(--sea2);border:1px solid var(--line)}
+body footer{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);color:var(--muted)}
+body footer .lang{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body .card,body .step,body .trust>*,body .hm-tile,body .empty,body .fpill{background:var(--surface);border-color:var(--line);color:var(--ink)}
+/* الزائر */
+body.vz[data-view=home] #apHome{display:block;max-width:1040px;margin:0 auto}
+body.vz #hero{display:none!important}
+body.vz .vz-top{background:none;box-shadow:none;clip-path:none;padding:0}
+body.vz .vz-feat{position:relative;display:block;width:100%;height:340px;border:0;padding:0;border-radius:30px;overflow:hidden;background:var(--glow) center/cover;color:#fff;font:inherit;text-align:start;box-shadow:0 24px 40px -28px #1C8FF0;cursor:pointer}
+body.vz .vz-feat .vz-gl{padding:70px 30px 22px}body.vz .vz-gl b{font-size:1.9rem}body.vz .vz-gl small{font-size:1rem}
+body.vz .vz-tiles{gap:14px;margin-top:14px}
+body.vz .vz-tile{flex-direction:row;justify-content:center;gap:14px;padding:12px;border-radius:24px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-size:1.15rem;box-shadow:var(--shadow)}
+body.vz .vz-tile img{width:76px;height:76px;border-radius:22%}
+body.vz .vz-tile.on{background:var(--sel);border-color:#1C9CF0;color:var(--ink)}
+body.vz .vz-search{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:14px;padding:14px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+body.vz .vz-search>*{flex:1 1 220px;margin:0!important}
+body.vz .vz-search .vz-f{background:var(--field);border:1px solid var(--line);border-radius:16px;margin:0}
+body.vz .vz-f>i,body.vz .vz-row>i{color:#1C9CF0}
+body.vz .vz-swap{display:none}
+body.vz .vz-go{border:0;border-radius:16px;min-height:56px;font:700 1.05rem var(--body);background:linear-gradient(90deg,#4FC6FF,#1C8FF0);color:#fff;cursor:pointer;flex-basis:200px}
+body.vz .vz-item{flex:0 0 240px}body.vz .vz-img{border-radius:20px;aspect-ratio:1}
+body.vz .vz-empty{background:var(--surface)}
+body.vz .vz-row.solo{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;color:var(--ink);font:600 1rem var(--body);cursor:pointer}
+body.vz .vz-row.solo span{flex:1;text-align:start}
+body.vz #payWays,body.vz #myBkSec,body.vz #offersSec{max-width:1040px;margin-inline:auto}
+/* المسؤول */
+body.isadm #admHome{display:flex;flex-direction:column;align-items:center;max-width:640px;margin:24px auto;padding:34px;border-radius:30px;background:linear-gradient(145deg,#6AD0FF,#1C8FF0);text-align:center;box-shadow:0 26px 44px -28px #0A72C4}
+body.isadm:not([data-view=home]) #admHome{display:none}
+body.isadm #admHome:before{content:"";display:block;width:92px;height:92px;margin:0 auto 18px;border-radius:24px;background:#fff url(a31-192.png) center/cover}
+:root:root body.isadm #admHome .btn{background:#fff;color:#0A72C4;font-size:1.1rem;padding:14px 38px;border-radius:18px}
+body.adm2 dialog#dAdm.full{max-width:960px}
+body.adm2 dialog#dAdm .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+body main,body.vz[data-view=home] #apHome{padding-top:12px}
+:root:root body.vz .vz-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+:root:root body.vz .vz-tile{display:flex;align-items:center}
+html:root:root:root{background:#EAF6FF!important}html:root:root:root[data-theme=dark]{background:#07172B!important}
+body #backB{display:none!important}
+:root:root body.vz .vz-tile img{width:76px;max-width:76px;flex:none}
+:root:root body.vz .vz-search>div:not(.vz-f){display:flex;flex-wrap:wrap;gap:10px;flex:3 1 460px}
+:root:root body.vz .vz-search>div:not(.vz-f)>*{flex:1 1 200px;margin:0}
+:root:root body.vz .vz-search .vz-f input,:root:root body.vz .vz-search .vz-f select{border:0;background:none;box-shadow:none}
+body.vz .hm-sec:has(.hm-tile){display:none!important}
+:root:root body dialog#dAdm.authx,:root:root body dialog#dAdm.authx .dl{background:linear-gradient(var(--glow),var(--bg) 45%)!important}
+body .ax-top,body .ax-top h3,body .ax-top p{color:var(--ink);background:none}body .ax-x{background:var(--surface);color:var(--ink)}
+body .ax-sheet{background:var(--surface)}
+}
+/* آيفون: خط 16 يمنع تكبير الصفحة عند لمس الحقول */
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body><div id="splash" aria-hidden="true"><svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="w2"><path d="M0 70 Q150 20 300 70 T600 70 T900 70 T1200 70 V140 H0Z" fill="#ffffff"/></svg><svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="w1"><path d="M0 70 Q150 20 300 70 T600 70 T900 70 T1200 70 V140 H0Z" fill="#f6b232"/></svg><img src="a31-192.png" alt=""><h1>Maw3idi</h1><p>موعدي</p></div>
@@ -2043,7 +2106,7 @@ async function enablePush(quiet){try{
 function updBar(){if($("updBar"))return;const d=document.createElement("div");d.id="updBar";d.setAttribute("role","status");d.innerHTML=`<span>${t("updAvail")}</span><button type="button" id="updGo">${t("updNow")}</button><button type="button" id="updLater" aria-label="${t("close")}">✕</button>`;document.body.appendChild(d);$("updGo").onclick=()=>location.reload();$("updLater").onclick=()=>d.remove()}
 if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.register("sw.js").then(reg=>{const chk=()=>{try{reg.update()}catch(_){}};setInterval(chk,20*60*1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()})}).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;const busy=document.querySelector("dialog[open]")||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));if(busy){try{updBar()}catch(_){}}else location.reload()}})}
 
-const APP_V="v86",WHATS=["wn13","wn10","wn11","wn12"];
+const APP_V="v87",WHATS=["wn13","wn10","wn11","wn12"];
 function whatsNew(){let seen=null;try{seen=localStorage.getItem("seenV")}catch(_){}try{localStorage.setItem("seenV",APP_V)}catch(_){}
  if(!seen||seen===APP_V)return;
  $("admBody").innerHTML=`<h2>✨ ${t("wnT")}</h2><ul>${WHATS.map(k=>`<li>${t(k)}</li>`).join("")}</ul><div class="acts"><button class="btn" id="wnOk">${t("close")}</button></div>`;
